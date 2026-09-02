@@ -1,3 +1,4 @@
+import { Lightbulb } from "lucide-react";
 import {
   Activity,
   Globe2,
@@ -179,6 +180,13 @@ export function IconBadge({ id, size = 36, className }: IconBadgeProps) {
       </BadgeShell>
     );
   }
+  if (id === "concept") {
+    return (
+      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #C4A35A 0%, #8a6d3b 100%)">
+        <LucideInBadge icon={Lightbulb} size={size} />
+      </BadgeShell>
+    );
+  }
   if (id === "leadership") {
     return (
       <BadgeShell size={size} className={className} background="linear-gradient(145deg, #E8A838 0%, #C47F00 100%)">
@@ -200,38 +208,24 @@ export function IconBadge({ id, size = 36, className }: IconBadgeProps) {
       </BadgeShell>
     );
   }
-  if (id === "shona") {
+  if (id === "shona" || id === "ndebele" || id === "venda") {
     return (
-      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #FBBF24 0%, #059669 55%, #DC2626 100%)">
-        <LucideInBadge icon={Globe2} size={size} />
-      </BadgeShell>
-    );
-  }
-  if (id === "ndebele") {
-    return (
-      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #A78BFA 0%, #7C3AED 100%)">
-        <LucideInBadge icon={Globe2} size={size} />
-      </BadgeShell>
-    );
-  }
-  if (id === "venda") {
-    return (
-      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #FB923C 0%, #EA580C 100%)">
+      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #F59E0B 0%, #B45309 100%)">
         <LucideInBadge icon={Globe2} size={size} />
       </BadgeShell>
     );
   }
   if (id === "russian") {
     return (
-      <BadgeShell size={size} className={className} background="linear-gradient(180deg, #FFFFFF 0%, #0039A6 50%, #D52B1E 100%)">
-        <LucideInBadge icon={Globe2} size={size} className="text-[#0039A6] drop-shadow-sm" />
+      <BadgeShell size={size} className={className} background="linear-gradient(145deg, #60A5FA 0%, #1E3A8A 100%)">
+        <LucideInBadge icon={Globe2} size={size} />
       </BadgeShell>
     );
   }
 
   return (
-    <BadgeShell size={size} className={className} background="var(--color-border)">
-      <Globe2 size={iconSize} className="text-[var(--color-text-secondary)]" strokeWidth={1.75} />
+    <BadgeShell size={size} className={className} background="#666666">
+      <LucideInBadge icon={Globe2} size={size} />
     </BadgeShell>
   );
 }

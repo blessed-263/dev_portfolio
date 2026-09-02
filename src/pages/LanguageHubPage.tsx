@@ -1,4 +1,6 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { LanguageLogo } from "../components/LanguageLogo";
 import {
@@ -9,6 +11,27 @@ import {
   type LanguageLink,
 } from "../data/languageHubs";
 import { GITHUB_USERNAME } from "../data/devResume";
+
+function CaseSection({ title, items }: { title: string; items: string[] }) {
+  return (
+    <section>
+      <h3 className="font-sans text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-primary)] mb-2.5 border-b border-[var(--color-border)] pb-1.5">
+        {title}
+      </h3>
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li
+            key={item}
+            className="flex gap-2.5 font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed"
+          >
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-text-primary)]" aria-hidden />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function LinkRow({ item }: { item: LanguageLink }) {
   const inner = (
@@ -45,6 +68,107 @@ function LinkRow({ item }: { item: LanguageLink }) {
       {inner}
     </li>
   );
+}
+
+function CaseStudyRow({ item }: { item: LanguageLink }) {
+  const [open, setOpen] = useState(false);
+  const study = item.caseStudy!;
+
+  return (
+    <li className="border-b border-[var(--color-border)] last:border-0">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="w-full flex items-start justify-between gap-4 py-3 text-left hover:opacity-70 transition-opacity"
+      >
+        <div className="min-w-0">
+          <span className="font-serif text-lg tracking-tight">{item.name}</span>
+          {item.note && (
+            <p className="font-sans text-xs text-[var(--color-text-secondary)] mt-0.5">{item.note}</p>
+          )}
+        </div>
+        <ChevronDown
+          size={16}
+          className={`shrink-0 mt-1 text-[var(--color-text-secondary)] transition-transform duration-300 ${
+            open ? "rotate-180" : ""
+          }`}
+          aria-hidden
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="pb-5 pt-1 flex flex-col gap-6">
+              <p className="font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {study.summary}
+              </p>
+
+              <CaseSection title="Implemented" items={study.implemented} />
+              <CaseSection title="Learnt" items={study.learnt} />
+
+              <section>
+                <h3 className="font-sans text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-primary)] mb-2.5 border-b border-[var(--color-border)] pb-1.5">
+                  Concepts
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {study.concepts.map((concept) => (
+                    <span
+                      key={concept}
+                      className="font-sans text-xs px-3 py-1.5 border border-[var(--color-border)] text-[var(--color-text-secondary)] bg-black/[0.03]"
+                    >
+                      {concept}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              {study.tech && study.tech.length > 0 && (
+                <section>
+                  <h3 className="font-sans text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-primary)] mb-2.5 border-b border-[var(--color-border)] pb-1.5">
+                    Technologies
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {study.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-sans text-xs px-3 py-1 border border-[var(--color-border)] rounded-full text-[var(--color-text-secondary)] bg-black/5"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {item.url && (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-primary)] border-b border-[var(--color-text-primary)] pb-0.5 w-fit hover:opacity-60 transition-opacity"
+                >
+                  View on GitHub <ArrowUpRight size={12} aria-hidden />
+                </a>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+function RepoRow({ item }: { item: LanguageLink }) {
+  if (item.caseStudy) return <CaseStudyRow item={item} />;
+  return <LinkRow item={item} />;
 }
 
 function AssignmentRow({ item }: { item: LanguageAssignment }) {
@@ -92,7 +216,7 @@ export default function LanguageHubPage() {
     return <Navigate to="/#skills" replace />;
   }
 
-  const wide = Boolean(hub.assignments?.length);
+  const wide = Boolean(hub.assignments?.length) || hub.id === "cpp";
 
   return (
     <div className="min-h-screen bg-[#e5e5e5] p-2 md:p-4 lg:p-6">
@@ -155,7 +279,7 @@ export default function LanguageHubPage() {
             </h2>
             <ul>
               {hub.github.map((item) => (
-                <LinkRow key={item.name} item={item} />
+                <RepoRow key={item.name} item={item} />
               ))}
             </ul>
             <a

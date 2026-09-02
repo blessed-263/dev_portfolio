@@ -1,5 +1,5 @@
 import { ArrowUpRight, Search, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PROJECTS, PROJECT_CATEGORIES, formatProjectStatus, type Project } from "../data/projects";
 import { CountUp } from "./CountUp";
@@ -14,6 +14,24 @@ function statusBadgeClass(status: Project["status"]) {
     return "border border-dashed border-[var(--color-text-primary)] text-[var(--color-text-primary)] bg-black/[0.03]";
   }
   return "border border-[var(--color-border)] text-[var(--color-text-secondary)]";
+}
+
+function CaseSection({ title, items }: { title: string; items: string[] }) {
+  return (
+    <section>
+      <h4 className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-primary)] mb-3 border-b border-[var(--color-border)] pb-2">
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex gap-2.5 font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed">
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-text-primary)]" aria-hidden />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export function Projects() {
@@ -31,10 +49,27 @@ export function Projects() {
         !q ||
         project.title.toLowerCase().includes(q) ||
         project.category.toLowerCase().includes(q) ||
-        project.tech.some((t) => t.toLowerCase().includes(q));
+        project.tech.some((t) => t.toLowerCase().includes(q)) ||
+        project.concepts.some((c) => c.toLowerCase().includes(q)) ||
+        project.implemented.some((i) => i.toLowerCase().includes(q)) ||
+        project.learnt.some((l) => l.toLowerCase().includes(q));
       return matchesStatus && matchesCategory && matchesQuery;
     });
   }, [query, statusFilter, categoryFilter]);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="py-20 px-6 md:px-12 border-t border-[var(--color-border)] relative">
@@ -64,7 +99,7 @@ export function Projects() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search projects, tech..."
+              placeholder="Search projects, tech, concepts..."
               className="w-full bg-transparent border-b border-[var(--color-border)] py-3 pl-6 font-sans text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-text-primary)] transition-colors"
             />
           </div>
@@ -158,7 +193,7 @@ export function Projects() {
                         {project.title}
                       </h3>
                       <p className="font-serif italic text-sm text-[var(--color-text-secondary)]">
-                        {project.year}
+                        {project.year} · Case study
                       </p>
                     </div>
                     <span className="shrink-0 w-10 h-10 flex items-center justify-center rounded-full border border-[var(--color-border)] group-hover:bg-[var(--color-text-primary)] group-hover:text-[var(--color-bg)] group-hover:border-[var(--color-text-primary)] transition-colors">
@@ -181,7 +216,7 @@ export function Projects() {
       <AnimatePresence>
         {selectedProject && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-12 text-[var(--color-text-primary)]"
+            className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10 text-[var(--color-text-primary)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -194,7 +229,10 @@ export function Projects() {
               onClick={() => setSelectedProject(null)}
             />
             <motion.div
-              className="relative w-full max-w-4xl bg-[var(--color-surface)] border border-[var(--color-border)] h-[90vh] md:h-auto md:max-h-[85vh] overflow-y-auto flex flex-col md:flex-row shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-case-title"
+              className="relative w-full max-w-5xl bg-[var(--color-surface)] border border-[var(--color-border)] h-[92vh] sm:h-auto sm:max-h-[88vh] overflow-y-auto shadow-2xl"
               initial={{ opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" }}
               animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, y: 24, clipPath: "inset(100% 0 0 0)" }}
@@ -203,66 +241,113 @@ export function Projects() {
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-[var(--color-border)] hover:bg-black hover:text-white transition-colors"
+                className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-md border border-[var(--color-border)] hover:bg-black hover:text-white transition-colors"
                 aria-label="Close project details"
               >
                 <X size={20} />
               </button>
 
-              <div className="w-full md:w-1/2 h-64 md:h-auto min-h-[240px] relative shrink-0 overflow-hidden">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover object-center absolute inset-0"
-                />
-              </div>
-
-              <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-                <div
-                  className={`font-sans text-[10px] tracking-[0.2em] text-[var(--color-text-secondary)] mb-4 ${
-                    selectedProject.status === "CONCEPT" ? "normal-case" : "uppercase"
-                  }`}
-                >
-                  {formatProjectStatus(selectedProject.status)} — {selectedProject.year}
-                </div>
-
-                <h2 className="font-serif text-3xl md:text-5xl tracking-tighter mb-2">
-                  {selectedProject.title}
-                </h2>
-
-                <p className="font-sans text-sm md:text-base italic text-[var(--color-text-primary)] mb-8">
-                  {selectedProject.category}
-                </p>
-
-                <p className="font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10 max-w-sm">
-                  {selectedProject.description}
-                </p>
-
-                <div className="mt-auto">
-                  <h4 className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-primary)] mb-4 border-b border-[var(--color-border)] pb-2">
-                    Technologies Used
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="font-sans text-xs px-3 py-1 border border-[var(--color-border)] rounded-full text-[var(--color-text-secondary)] bg-black/5"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+              <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
+                <div className="lg:col-span-5 relative h-52 sm:h-64 lg:h-auto lg:min-h-full overflow-hidden bg-[var(--color-bg)]">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[var(--color-surface)]/40" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6 lg:hidden text-white">
+                    <p
+                      className={`font-sans text-[10px] tracking-[0.2em] mb-2 ${
+                        selectedProject.status === "CONCEPT" ? "normal-case" : "uppercase"
+                      }`}
+                    >
+                      {formatProjectStatus(selectedProject.status)} — {selectedProject.year}
+                    </p>
+                    <p className="font-serif text-3xl tracking-tighter">{selectedProject.title}</p>
                   </div>
                 </div>
 
-                <div className="mt-12">
-                  <a
-                    href={selectedProject.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="directional-link inline-flex items-center gap-2 font-sans text-sm pb-1 border-b border-[var(--color-text-primary)] text-[var(--color-text-primary)]"
-                  >
-                    View Live Project <ArrowUpRight size={16} />
-                  </a>
+                <div className="lg:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col">
+                  <div className="mb-6 pr-10">
+                    <div
+                      className={`hidden lg:block font-sans text-[10px] tracking-[0.2em] text-[var(--color-text-secondary)] mb-3 ${
+                        selectedProject.status === "CONCEPT" ? "normal-case" : "uppercase"
+                      }`}
+                    >
+                      {formatProjectStatus(selectedProject.status)} — {selectedProject.year} ·{" "}
+                      {selectedProject.category}
+                    </div>
+                    <h2
+                      id="project-case-title"
+                      className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tighter mb-4"
+                    >
+                      {selectedProject.title}
+                    </h2>
+                    <p className="font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-xl">
+                      {selectedProject.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col gap-8 mb-10">
+                    <CaseSection title="Implemented" items={selectedProject.implemented} />
+                    <CaseSection title="Learnt" items={selectedProject.learnt} />
+
+                    <section>
+                      <h4 className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-primary)] mb-3 border-b border-[var(--color-border)] pb-2">
+                        Concepts
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.concepts.map((concept) => (
+                          <span
+                            key={concept}
+                            className="font-sans text-xs px-3 py-1.5 border border-[var(--color-border)] text-[var(--color-text-secondary)] bg-black/[0.03]"
+                          >
+                            {concept}
+                          </span>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section>
+                      <h4 className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-primary)] mb-3 border-b border-[var(--color-border)] pb-2">
+                        Technologies
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedProject.tech.map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-sans text-xs px-3 py-1 border border-[var(--color-border)] rounded-full text-[var(--color-text-secondary)] bg-black/5"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </section>
+                  </div>
+
+                  <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="directional-link inline-flex items-center gap-2 font-sans text-sm pb-1 border-b border-[var(--color-text-primary)] text-[var(--color-text-primary)]"
+                    >
+                      {selectedProject.link.includes("github.com")
+                        ? "View on GitHub"
+                        : "View Live Project"}{" "}
+                      <ArrowUpRight size={16} />
+                    </a>
+                    {selectedProject.repoUrl && (
+                      <a
+                        href={selectedProject.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="directional-link inline-flex items-center gap-2 font-sans text-sm pb-1 border-b border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-text-primary)] transition-colors"
+                      >
+                        View on GitHub <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </motion.div>

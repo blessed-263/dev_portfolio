@@ -32,6 +32,7 @@ const SOFTWARE_DEV_LINKS = [
   { id: "simulation-modelling", label: "Simulation Modelling" },
   { id: "github-workflow", label: "GitHub Workflow" },
   { id: "system-architecture", label: "System Architecture" },
+  { id: "concept", label: "Concept" },
 ] as const;
 
 const SPOKEN_LANGUAGE_LINKS = [
