@@ -1,17 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import {
-  UNIVERSITY_EDUCATION,
-  formatCourseGrade,
-  type CourseGrade,
-} from "../data/education";
-
-function gradeClass(grade: CourseGrade) {
-  if (grade === "excellent") return "text-[var(--color-text-primary)]";
-  if (grade === "pass") return "text-[var(--color-text-secondary)]";
-  return "text-[var(--color-text-secondary)]/60 italic";
-}
+import { UNIVERSITY_EDUCATION } from "../data/education";
 
 export function EducationPanel() {
   const [open, setOpen] = useState(false);
@@ -51,15 +41,11 @@ export function EducationPanel() {
       <p className="font-sans text-sm text-[var(--color-text-primary)] mb-1">
         {UNIVERSITY_EDUCATION.institution}
       </p>
-      <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)] mb-1">
+      <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)] mb-3">
         Class of Summer 2028 · {UNIVERSITY_EDUCATION.status}
       </p>
-      <p className="font-serif text-lg text-[var(--color-text-primary)] tracking-tight mb-3">
-        {UNIVERSITY_EDUCATION.currentGpa}
-        <span className="font-sans text-sm text-[var(--color-text-secondary)]">
-          {" "}
-          / {UNIVERSITY_EDUCATION.gpaScale} GPA
-        </span>
+      <p className="font-sans text-sm text-[var(--color-text-secondary)] leading-relaxed mb-3 max-w-md">
+        {UNIVERSITY_EDUCATION.summary}
       </p>
       <p className="font-sans text-xs text-[var(--color-text-secondary)] leading-relaxed mb-5 max-w-sm">
         {UNIVERSITY_EDUCATION.faculty}
@@ -72,7 +58,7 @@ export function EducationPanel() {
         aria-expanded={open}
         className="group flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.18em] text-[var(--color-text-primary)] border border-[var(--color-border)] px-3 py-2 rounded-full hover:bg-black hover:text-white transition-colors duration-300"
       >
-        {open ? "Hide courses" : `View courses (${totalCourses})`}
+        {open ? "Hide curriculum" : `View curriculum (${totalCourses} courses)`}
         <ChevronDown
           size={14}
           className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
@@ -92,7 +78,6 @@ export function EducationPanel() {
             <div className="mt-5 border-t border-[var(--color-border)] pt-5 flex flex-col gap-2">
               {UNIVERSITY_EDUCATION.semesters.map((semester) => {
                 const semesterOpen = openSemesters.includes(semester.number);
-                const completed = semester.courses.filter((c) => c.grade !== "pending").length;
 
                 return (
                   <div
@@ -103,14 +88,19 @@ export function EducationPanel() {
                       type="button"
                       onClick={() => toggleSemester(semester.number)}
                       aria-expanded={semesterOpen}
-                      className="w-full flex items-center justify-between gap-3 px-3 py-2.5 text-left bg-[var(--color-bg)] hover:bg-black/[0.02] transition-colors"
+                      className="w-full flex items-start justify-between gap-3 px-3 py-2.5 text-left bg-[var(--color-bg)] hover:bg-black/[0.02] transition-colors"
                     >
-                      <span className="font-sans text-xs uppercase tracking-[0.14em] text-[var(--color-text-primary)]">
-                        {semester.label}
-                      </span>
-                      <span className="flex items-center gap-2 shrink-0">
+                      <div className="min-w-0">
+                        <span className="font-sans text-xs uppercase tracking-[0.14em] text-[var(--color-text-primary)]">
+                          {semester.label}
+                        </span>
+                        <p className="font-sans text-[11px] text-[var(--color-text-secondary)] leading-relaxed mt-1">
+                          {semester.summary}
+                        </p>
+                      </div>
+                      <span className="flex items-center gap-2 shrink-0 pt-0.5">
                         <span className="font-sans text-[10px] text-[var(--color-text-secondary)]">
-                          {completed}/{semester.courses.length}
+                          {semester.courses.length}
                         </span>
                         <ChevronDown
                           size={13}
@@ -134,24 +124,14 @@ export function EducationPanel() {
                           {semester.courses.map((course) => (
                             <li
                               key={`${semester.number}-${course.name}`}
-                              className="px-3 py-2 flex items-start justify-between gap-3"
+                              className="px-3 py-2.5"
                             >
-                              <div className="min-w-0">
-                                <p className="font-sans text-xs text-[var(--color-text-primary)] leading-snug">
-                                  {course.name}
-                                </p>
-                                {course.controlType && (
-                                  <p className="font-sans text-[10px] text-[var(--color-text-secondary)] mt-0.5">
-                                    {course.controlType}
-                                    {course.assessedOn ? ` · ${course.assessedOn}` : ""}
-                                  </p>
-                                )}
-                              </div>
-                              <span
-                                className={`font-sans text-[10px] uppercase tracking-[0.12em] shrink-0 pt-0.5 ${gradeClass(course.grade)}`}
-                              >
-                                {formatCourseGrade(course.grade)}
-                              </span>
+                              <p className="font-sans text-xs text-[var(--color-text-primary)] leading-snug">
+                                {course.name}
+                              </p>
+                              <p className="font-sans text-[11px] text-[var(--color-text-secondary)] leading-relaxed mt-1">
+                                {course.summary}
+                              </p>
                             </li>
                           ))}
                         </motion.ul>
