@@ -11,13 +11,13 @@ import { Skills } from "../components/Skills";
 import { Projects } from "../components/Projects";
 import { Contact } from "../components/Contact";
 import { ScrollProgress } from "../components/ScrollProgress";
-import { LandingIntro, INTRO_DURATION_MS, INTRO_HANDOFF_DELAY_S } from "../components/LandingIntro";
+import { LandingIntro, INTRO_DURATION_MS, INTRO_HANDOFF_DELAY_S, hasSeenIntro, markIntroSeen } from "../components/LandingIntro";
 import { useLenis } from "../hooks/useLenis";
 
 export default function PortfolioPage() {
   const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window === "undefined") return true;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : true;
+    if (typeof window === "undefined") return false;
+    return !hasSeenIntro();
   });
 
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -30,7 +30,10 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     if (!showIntro) return;
-    const timeout = window.setTimeout(() => setShowIntro(false), INTRO_DURATION_MS);
+    const timeout = window.setTimeout(() => {
+      markIntroSeen();
+      setShowIntro(false);
+    }, INTRO_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, [showIntro]);
 

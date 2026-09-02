@@ -12,6 +12,61 @@ export type SkillTrack = {
   currentFocus: string;
 };
 
+export type FrameworkSkill = {
+  name: string;
+  progress: number;
+  status: "Comfortable" | "Building" | "Learning" | "Planned";
+  note?: string;
+};
+
+export type LearningProject = {
+  name: string;
+  description: string;
+  repoUrl: string;
+  status: "Completed" | "In Progress";
+  tech: string[];
+  courseTitle?: string;
+  courseUrl?: string;
+  highlights: string[];
+};
+
+export type ShowcaseProject = {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status: "Completed" | "In Progress" | "Learning";
+  repoUrl?: string;
+  courseTitle?: string;
+  courseUrl?: string;
+  tech: string[];
+  notes: string[];
+  skillsShown: string[];
+};
+
+export type LanguageFramework = {
+  id: string;
+  name: string;
+  description: string;
+  progress: number;
+  level: string;
+  skills: FrameworkSkill[];
+  toLearn: string[];
+  notes: string[];
+  projects: LearningProject[];
+};
+
+export type ProgrammingLanguage = {
+  id: string;
+  name: string;
+  color: string;
+  progress: number;
+  level: string;
+  description: string;
+  repoUrl?: string;
+  frameworks: LanguageFramework[];
+};
+
 export type SkillCategory = {
   category: string;
   items: { name: string; level: "Expert" | "Advanced" | "Intermediate" | "Learning" }[];
@@ -23,18 +78,24 @@ export type Certification = {
   year: string;
   status: "Completed" | "In Progress";
   credentialUrl?: string;
+  credentialLabel?: string;
+  projectUrl?: string;
+  projectName?: string;
+  imageUrl?: string;
+  certificateId?: string;
+  instructor?: string;
+  completedAt?: string;
   detail?: string;
 };
 
-export type LearningCommit = {
-  sha: string;
-  message: string;
-  repo: string;
-  repoUrl: string;
-  commitUrl: string;
-  date: string;
-  track: "csharp" | "cpp" | "dsa" | "python" | "other";
-  language: string;
+export const DOMETRAIN_CSHARP_CERT = {
+  title: "Hands-On: C# for Beginners",
+  issuer: "Dometrain",
+  instructor: "Nick Chapsas",
+  duration: "20h 51m",
+  certificateId: "9TSFK4Tdl4RHbd",
+  completedAt: "June 19, 2026",
+  imageUrl: "/credentials/dometrain-hands-on-csharp.png",
 };
 
 export type PinnedRepo = {
@@ -73,8 +134,8 @@ export const PROFILE = {
   name: "Blessed Nyathi",
   username: GITHUB_USERNAME,
   title: "Software Engineering Student · Full-Stack Developer",
-  headline: "Backend-focused software engineer building production web platforms",
-  bio: "BSc Software Engineering student at Tomsk State University with hands-on experience shipping client-facing products across events, logistics, housing, and fintech. Primary focus: C#, C++, ASP.NET Core, React, and system design.",
+  headline: "Software engineering student building toward backend and full-stack development",
+  bio: "BSc Software Engineering student at Tomsk State University with hands-on experience shipping client-facing products across events, logistics, housing, and fintech. Primary focus: C#, C++, WinForms, ASP.NET Core (GameStore.API), React, and system design.",
   location: "Tomsk, Russia",
   nationality: "Zimbabwe",
   email: "dev@bcodes.co.za",
@@ -88,58 +149,402 @@ export const PROFILE = {
   availability: "Open to internships, freelance, and remote roles",
 };
 
-export const CV_SUMMARY = `Software engineering student and full-stack developer with a strong backend orientation in C#, C++, and .NET, complemented by production experience in React, TypeScript, and cloud-backed deployments. I have shipped live platforms for event ticketing, customs logistics, student housing, election systems, and photo galleries — handling everything from UI polish to API design, auth flows, and third-party integrations (Stripe, Supabase, Railway, Cloudflare R2). Currently deepening systems skills through C++ simulation work, structured DSA practice on LeetCode, and ASP.NET Core coursework.`;
+export const CV_SUMMARY = `Software engineering student and full-stack developer with a strong backend orientation in C#, C++, and .NET, complemented by production experience in React, TypeScript, and cloud-backed deployments. I have shipped live platforms for event ticketing, customs logistics, student housing, election systems, and photo galleries — handling everything from UI polish to API design, auth flows, and third-party integrations (Stripe, Supabase, Railway, Cloudflare R2). Completed Julio Casal's ASP.NET Core YouTube course with GameStore.API on GitHub, Dometrain's Hands-On C# for Beginners, and continue advancing WinForms, EF Core, C++ simulation work, and structured DSA practice on LeetCode.`;
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: "Languages",
     items: [
-      { name: "C#", level: "Intermediate" },
+      { name: "C#", level: "Learning" },
       { name: "C++", level: "Learning" },
-      { name: "Python", level: "Intermediate" },
-      { name: "JavaScript / TypeScript", level: "Advanced" },
-      { name: "HTML / CSS", level: "Advanced" },
+      { name: "Python", level: "Learning" },
+      { name: "JavaScript / TypeScript", level: "Learning" },
+      { name: "HTML / CSS", level: "Learning" },
     ],
   },
   {
     category: "Frameworks & Libraries",
     items: [
-      { name: "ASP.NET Core / .NET", level: "Intermediate" },
-      { name: "React", level: "Advanced" },
-      { name: "Vite", level: "Advanced" },
-      { name: "Tailwind CSS", level: "Advanced" },
-      { name: "Framer Motion", level: "Intermediate" },
+      { name: "ASP.NET Core / .NET", level: "Learning" },
+      { name: "React", level: "Learning" },
+      { name: "Vite", level: "Learning" },
+      { name: "Tailwind CSS", level: "Learning" },
+      { name: "Framer Motion", level: "Learning" },
       { name: "MedusaJS", level: "Learning" },
-      { name: "WordPress", level: "Intermediate" },
+      { name: "WordPress", level: "Learning" },
     ],
   },
   {
     category: "Backend & Data",
     items: [
-      { name: "REST API design", level: "Advanced" },
-      { name: "PostgreSQL", level: "Intermediate" },
-      { name: "MariaDB", level: "Intermediate" },
-      { name: "Supabase", level: "Intermediate" },
-      { name: "Express.js", level: "Intermediate" },
+      { name: "REST API design", level: "Learning" },
+      { name: "PostgreSQL", level: "Learning" },
+      { name: "MariaDB", level: "Learning" },
+      { name: "Supabase", level: "Learning" },
+      { name: "Express.js", level: "Learning" },
     ],
   },
   {
     category: "DevOps & Cloud",
     items: [
-      { name: "Vercel", level: "Advanced" },
-      { name: "Railway", level: "Intermediate" },
-      { name: "Cloudflare R2", level: "Intermediate" },
-      { name: "Git / GitHub", level: "Advanced" },
-      { name: "Resend (email)", level: "Intermediate" },
+      { name: "Vercel", level: "Learning" },
+      { name: "Railway", level: "Learning" },
+      { name: "Cloudflare R2", level: "Learning" },
+      { name: "Git / GitHub", level: "Learning" },
+      { name: "Resend (email)", level: "Learning" },
     ],
   },
   {
     category: "Engineering Practices",
     items: [
-      { name: "Simulation modelling", level: "Intermediate" },
-      { name: "Cybersecurity awareness", level: "Intermediate" },
+      { name: "Simulation modelling", level: "Learning" },
+      { name: "Cybersecurity awareness", level: "Learning" },
       { name: "System architecture", level: "Learning" },
       { name: "Testing & QA", level: "Learning" },
+    ],
+  },
+];
+
+export function skillProgressColor(progress: number) {
+  if (progress >= 70) return "#3fb950";
+  if (progress >= 45) return "#d29922";
+  return "#f85149";
+}
+
+export const ASP_NET_COURSE = {
+  title: "ASP.NET Core Full Course For Beginners",
+  instructor: "Julio Casal",
+  platform: "YouTube",
+  url: "https://www.youtube.com/watch?v=YbRe4iIVYJk&list=PLeD0-5Hw0ZJ8U7NmCqObexO-mnuts2vi1&index=3",
+  playlistUrl: "https://www.youtube.com/playlist?list=PLeD0-5Hw0ZJ8U7NmCqObexO-mnuts2vi1",
+  projectName: "GameStore.API",
+  projectUrl: "https://github.com/BlessedOfficial/GameStore.API",
+};
+
+export const LANGUAGE_HUBS = [
+  {
+    id: "csharp" as const,
+    name: "C#",
+    label: "C Sharp",
+    accent: "#68217A",
+    blurb: "Backend APIs, WinForms coursework, and .NET fundamentals.",
+    summary:
+      "Learning track focused on OOP, WinForms desktop apps, and ASP.NET Core Web APIs — including GameStore.API from Julio Casal's YouTube course and Dometrain's Hands-On C# certificate.",
+    projects: [
+      {
+        id: "gamestore-api",
+        name: "GameStore.API",
+        tagline: "First ASP.NET Core REST API",
+        description:
+          "A Game Store catalog API built as the capstone of Julio Casal's ASP.NET Core Full Course For Beginners on YouTube.",
+        status: "Completed" as const,
+        repoUrl: ASP_NET_COURSE.projectUrl,
+        courseTitle: ASP_NET_COURSE.title,
+        courseUrl: ASP_NET_COURSE.playlistUrl,
+        tech: ["ASP.NET Core", "C#", "EF Core", "REST", "SQL Server"],
+        notes: [
+          "Course project completed end-to-end from endpoints through database wiring.",
+          "Introduced dependency injection, DTOs, and EF Core in a real API shape.",
+        ],
+        skillsShown: ["REST routing", "EF Core", "Dependency injection", "User secrets"],
+      },
+      {
+        id: "assign12",
+        name: "Assign12",
+        tagline: "University C# assignment",
+        description: "Structured OOP and simulation modelling coursework in C#.",
+        status: "Completed" as const,
+        repoUrl: "https://github.com/BlessedOfficial/Assign12",
+        tech: ["C#", ".NET", "OOP"],
+        notes: ["Assignment-driven architecture and class design practice."],
+        skillsShown: ["OOP", "Project structure"],
+      },
+      {
+        id: "assign13",
+        name: "Assign13",
+        tagline: "Extended C# coursework",
+        description: "Follow-up assignment building on Assign12 patterns.",
+        status: "Completed" as const,
+        repoUrl: "https://github.com/BlessedOfficial/Assign13",
+        tech: ["C#", ".NET"],
+        notes: ["Reinforced inheritance, interfaces, and cleaner module layout."],
+        skillsShown: ["OOP", "Code iteration"],
+      },
+      {
+        id: "winforms-sims",
+        name: "WinForms / Simulations",
+        tagline: "Desktop UI coursework",
+        description: "Event-driven WinForms work tied to simulation modelling modules.",
+        status: "In Progress" as const,
+        repoUrl: "https://github.com/BlessedOfficial/Simulations",
+        tech: ["C#", "WinForms", ".NET"],
+        notes: ["Practice with forms, events, and separating UI from logic."],
+        skillsShown: ["WinForms", "Event handlers", "UI state"],
+      },
+    ] satisfies ShowcaseProject[],
+  },
+  {
+    id: "cpp" as const,
+    name: "C++",
+    label: "C Plus Plus",
+    accent: "#00599C",
+    blurb: "Systems practice — games, simulation engines, and language fundamentals.",
+    summary:
+      "Early systems track: console and game logic, simulation engines, CMake builds, and memory-conscious C++ fundamentals.",
+    projects: [
+      {
+        id: "tic-tac-toe",
+        name: "Tic-Tac-Toe",
+        tagline: "Skills showcase game",
+        description:
+          "Proof that the simplest ideas can show real skill. A C++ Tic-Tac-Toe that started as a plain implementation and is being transformed — through GitHub commit history — into OOP design, a UI-facing game, and cleaner architecture using deliberate refactoring and solid coding principles.",
+        status: "In Progress" as const,
+        repoUrl: "https://github.com/BlessedOfficial/cpp-tic-tac-toe",
+        tech: ["C++", "OOP", "Refactoring", "UI"],
+        notes: [
+          "The simplest ideas can show my skills — this is not about a complex domain; it is about how the code evolves.",
+          "GitHub logs document the journey: a simple procedural implementation first, then progressive refactors toward OOP.",
+          "Transforming further into a UI game while keeping the core rules clear and testable.",
+          "Each step applies refactoring and coding principles — separation of concerns, readable modules, and intentional structure over one-off scripts.",
+        ],
+        skillsShown: [
+          "Simple → structured evolution",
+          "OOP refactoring",
+          "Git-driven iteration",
+          "Game rules & state",
+          "UI direction",
+          "Clean coding principles",
+        ],
+      },
+      {
+        id: "lithisim",
+        name: "LithiSim-Alpha",
+        tagline: "Simulation engine practice",
+        description: "Early simulation engine with terminal logging and unit tests.",
+        status: "In Progress" as const,
+        repoUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha",
+        tech: ["C++", "CMake", "Testing"],
+        notes: ["Building toward reliable engine internals and test discipline."],
+        skillsShown: ["CMake", "Logging", "Unit tests"],
+      },
+      {
+        id: "cpp-projects",
+        name: "cpp-projects",
+        tagline: "Mastery study repo",
+        description: "Folder-based C++ learning path — preprocessor basics and more modules ahead.",
+        status: "Learning" as const,
+        repoUrl: "https://github.com/BlessedOfficial/cpp-projects",
+        tech: ["C++", "CMake"],
+        notes: ["Tracks fundamentals module by module as skills level up."],
+        skillsShown: ["Preprocessor", "Headers", "Study structure"],
+      },
+    ] satisfies ShowcaseProject[],
+  },
+];
+
+export const PROGRAMMING_LANGUAGES: ProgrammingLanguage[] = [
+  {
+    id: "csharp",
+    name: "C#",
+    color: "#178600",
+    progress: 32,
+    level: "Learning",
+    description:
+      "Early-stage backend language — university OOP coursework, introductory WinForms, and first ASP.NET Core Web API (GameStore.API).",
+    repoUrl: "https://github.com/BlessedOfficial/GameStore.API",
+    frameworks: [
+      {
+        id: "csharp-core",
+        name: "C# Language Core",
+        description: "Foundational language skills applied across desktop and web coursework.",
+        progress: 35,
+        level: "Learning",
+        skills: [
+          { name: "OOP (classes, inheritance, polymorphism)", progress: 38, status: "Learning" },
+          { name: "LINQ & collections", progress: 32, status: "Learning" },
+          { name: "Generics & interfaces", progress: 28, status: "Learning" },
+          { name: "Async / await", progress: 22, status: "Learning" },
+          { name: "Exception handling & logging", progress: 30, status: "Learning" },
+          { name: "File I/O & serialization", progress: 25, status: "Planned" },
+        ],
+        toLearn: ["Records & pattern matching", "Nullable reference types", "Unit testing with xUnit"],
+        notes: [
+          "Building foundations through Tomsk State University OOP modules and assignments.",
+          `Completed Dometrain's ${DOMETRAIN_CSHARP_CERT.title} (${DOMETRAIN_CSHARP_CERT.instructor}, ${DOMETRAIN_CSHARP_CERT.duration}).`,
+          "Still connecting classroom concepts to cleaner project structure.",
+        ],
+        projects: [
+          {
+            name: "Assign12",
+            description: "Structured C# assignment — simulation modelling and OOP foundations.",
+            repoUrl: "https://github.com/BlessedOfficial/Assign12",
+            status: "Completed",
+            tech: ["C#", ".NET", "OOP"],
+            highlights: ["Assignment-driven architecture", "Simulation submodule work"],
+          },
+          {
+            name: "Assign13",
+            description: "Extended C# assignment building on assignment 12 patterns.",
+            repoUrl: "https://github.com/BlessedOfficial/Assign13",
+            status: "Completed",
+            tech: ["C#", ".NET"],
+            highlights: ["Builds on Assign12 concepts", "Further OOP practice"],
+          },
+        ],
+      },
+      {
+        id: "winforms",
+        name: "WinForms",
+        description: "Desktop UI development for university assignments and event-driven applications.",
+        progress: 28,
+        level: "Learning",
+        skills: [
+          { name: "Form controls & layouts", progress: 32, status: "Learning" },
+          { name: "Event-driven UI", progress: 30, status: "Learning" },
+          { name: "Data binding basics", progress: 22, status: "Planned" },
+          { name: "Dialogs, menus & navigation", progress: 26, status: "Learning" },
+          { name: "User input validation", progress: 24, status: "Learning" },
+          { name: "App deployment basics", progress: 15, status: "Planned" },
+        ],
+        toLearn: ["Custom controls", "MVVM separation for larger apps", "Localization & accessibility"],
+        notes: [
+          "Introductory desktop UI work through university assignments.",
+          "Still getting comfortable with UI state, events, and separating presentation from logic.",
+        ],
+        projects: [
+          {
+            name: "University desktop assignments",
+            description: "WinForms-based coursework tied to OOP and simulation modules.",
+            repoUrl: "https://github.com/BlessedOfficial/Simulations",
+            status: "In Progress",
+            tech: ["C#", "WinForms", ".NET"],
+            highlights: ["Form-based UX", "Event handlers", "Assignment-driven structure"],
+          },
+        ],
+      },
+      {
+        id: "aspnet-core",
+        name: "ASP.NET Core",
+        description: "First REST API — Game Store backend built alongside Julio Casal's completed YouTube course.",
+        progress: 26,
+        level: "Learning",
+        skills: [
+          { name: "REST API design & routing", progress: 30, status: "Learning", note: "GameStore.API" },
+          { name: "Controllers / endpoint mapping", progress: 28, status: "Learning" },
+          { name: "Dependency injection & service lifetimes", progress: 22, status: "Learning" },
+          { name: "Entity Framework Core", progress: 20, status: "Learning" },
+          { name: "DTOs, validation & error responses", progress: 24, status: "Learning" },
+          { name: "Configuration & user secrets", progress: 22, status: "Learning" },
+          { name: "Middleware pipeline", progress: 18, status: "Planned" },
+          { name: "Async data access", progress: 20, status: "Learning" },
+        ],
+        toLearn: [
+          "JWT authentication & authorization",
+          "Integration testing with WebApplicationFactory",
+          "OpenAPI / Swagger documentation polish",
+          "SQL Server & migrations in production",
+        ],
+        notes: [
+          "Completed course project — GameStore.API on GitHub with CRUD endpoints for a game catalog.",
+          `Finished ${ASP_NET_COURSE.instructor}'s ${ASP_NET_COURSE.title} on ${ASP_NET_COURSE.platform}.`,
+          "Still practicing EF Core, DTOs, and dependency injection beyond the course baseline.",
+        ],
+        projects: [
+          {
+            name: ASP_NET_COURSE.projectName,
+            description: "My first API built with ASP.NET Core — REST backend for a game store catalog.",
+            repoUrl: ASP_NET_COURSE.projectUrl,
+            status: "Completed",
+            tech: ["ASP.NET Core", "C#", "Entity Framework Core", "REST", "SQL Server"],
+            courseTitle: ASP_NET_COURSE.title,
+            courseUrl: ASP_NET_COURSE.playlistUrl,
+            highlights: [
+              "Course capstone from Julio Casal's ASP.NET Core YouTube series",
+              "CRUD endpoints for games",
+              "EF Core data model & database setup",
+              "Dependency injection for DbContext and services",
+              "Configuration via user secrets for connection strings",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "cpp",
+    name: "C++",
+    color: "#f34b7d",
+    progress: 22,
+    level: "Learning",
+    description: "Early systems track — simulation coursework, CMake basics, and folder-based study paths.",
+    repoUrl: "https://github.com/BlessedOfficial/cpp-projects",
+    frameworks: [
+      {
+        id: "cpp-core",
+        name: "C++ Language Core",
+        description: "Memory, STL, and language fundamentals for systems work.",
+        progress: 24,
+        level: "Learning",
+        skills: [
+          { name: "Pointers & references", progress: 26, status: "Learning" },
+          { name: "STL containers & iterators", progress: 22, status: "Learning" },
+          { name: "Preprocessor & headers", progress: 28, status: "Learning" },
+          { name: "Memory management", progress: 18, status: "Planned" },
+          { name: "Unit testing (Google Test)", progress: 20, status: "Learning" },
+        ],
+        toLearn: ["Move semantics", "Smart pointers deep dive", "Templates basics"],
+        notes: [
+          "cpp-projects repo tracks study by folder — PreprocessorBasics started, more modules ahead.",
+          "Tic-Tac-Toe shows that the simplest ideas can prove skill — Git history tracks a simple start evolving into OOP, UI, and principled refactors.",
+          "LithiSim-Alpha is early simulation engine practice with basic tests.",
+        ],
+        projects: [
+          {
+            name: "Tic-Tac-Toe",
+            description:
+              "Proof that the simplest ideas can show real skill. Started as a simple C++ implementation; GitHub commits track its transformation into OOP, a UI game, and cleaner design through refactoring and coding principles.",
+            repoUrl: "https://github.com/BlessedOfficial/cpp-tic-tac-toe",
+            status: "In Progress",
+            tech: ["C++", "OOP", "Refactoring", "UI"],
+            highlights: [
+              "Simplest idea used as a skills showcase",
+              "Git logs: simple implementation → OOP → UI direction",
+              "Refactoring and coding principles applied step by step",
+            ],
+          },
+          {
+            name: "cpp-projects",
+            description: "Tracked C++ mastery plan with modular learning folders.",
+            repoUrl: "https://github.com/BlessedOfficial/cpp-projects",
+            status: "In Progress",
+            tech: ["C++", "CMake"],
+            highlights: ["Mastery plan tracker", "PreprocessorBasics module"],
+          },
+          {
+            name: "LithiSim-Alpha",
+            description: "Simulation engine with terminal logging and unit tests.",
+            repoUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha",
+            status: "In Progress",
+            tech: ["C++", "CMake", "Testing"],
+            highlights: ["Engine internals", "Test coverage", "Terminal logging units"],
+          },
+        ],
+      },
+      {
+        id: "cmake",
+        name: "CMake & Build Systems",
+        description: "Cross-platform builds for C++ projects and simulation coursework.",
+        progress: 18,
+        level: "Learning",
+        skills: [
+          { name: "CMakeLists structure", progress: 22, status: "Learning" },
+          { name: "Target linking", progress: 18, status: "Planned" },
+          { name: "Build configurations", progress: 15, status: "Planned" },
+        ],
+        toLearn: ["FetchContent / dependencies", "CTest integration", "CI builds"],
+        notes: ["Used across LithiSim-Alpha and cpp-projects for reproducible builds."],
+        projects: [],
+      },
     ],
   },
 ];
@@ -148,23 +553,23 @@ export const SKILL_TRACKS: SkillTrack[] = [
   {
     id: "csharp",
     name: "C#",
-    progress: 68,
-    level: "Intermediate",
+    progress: 32,
+    level: "Learning",
     color: "#178600",
-    description: "Coursework and assignment-driven .NET development with ASP.NET Core fundamentals.",
-    repoUrl: "https://github.com/BlessedOfficial/Assign12",
-    topics: ["ASP.NET Core", ".NET 8", "OOP", "LINQ", "MVC patterns", "Entity modelling"],
+    description: "WinForms coursework, university OOP, and first ASP.NET Core Web API (GameStore.API).",
+    repoUrl: "https://github.com/BlessedOfficial/GameStore.API",
+    topics: ["WinForms", "ASP.NET Core", "EF Core", "Dependency Injection", "REST APIs", "LINQ"],
     highlights: [
-      "Assignment 12 & 13 — structured ASP.NET Core backend projects",
-      "Simulation modelling coursework in C# (Assign12/13 submodules)",
-      "Building toward production API patterns and clean architecture",
+      "GameStore.API — course capstone from Julio Casal's ASP.NET Core YouTube series",
+      "Completed ASP.NET Core Full Course For Beginners (YouTube)",
+      "Assign12/13 — structured C# coursework",
     ],
-    currentFocus: "Web APIs, dependency injection, and middleware pipelines",
+    currentFocus: "EF Core, dependency injection, and API validation patterns",
   },
   {
     id: "cpp",
     name: "C++",
-    progress: 44,
+    progress: 22,
     level: "Learning",
     color: "#f34b7d",
     description: "Systems-oriented learning with simulation engines, CMake, and tracked mastery paths.",
@@ -180,8 +585,8 @@ export const SKILL_TRACKS: SkillTrack[] = [
   {
     id: "dsa",
     name: "Data Structures & Algorithms",
-    progress: 36,
-    level: "Building",
+    progress: 18,
+    level: "Learning",
     color: "#ffa657",
     description: "Pattern-based LeetCode practice targeting interview readiness and problem decomposition.",
     externalUrl: PROFILE.leetcode,
@@ -316,6 +721,30 @@ export const SPOKEN_LANGUAGES = [
 
 export const CERTIFICATIONS: Certification[] = [
   {
+    title: DOMETRAIN_CSHARP_CERT.title,
+    issuer: DOMETRAIN_CSHARP_CERT.issuer,
+    year: "2026",
+    status: "Completed",
+    instructor: DOMETRAIN_CSHARP_CERT.instructor,
+    completedAt: DOMETRAIN_CSHARP_CERT.completedAt,
+    certificateId: DOMETRAIN_CSHARP_CERT.certificateId,
+    credentialUrl: DOMETRAIN_CSHARP_CERT.imageUrl,
+    imageUrl: DOMETRAIN_CSHARP_CERT.imageUrl,
+    detail: `${DOMETRAIN_CSHARP_CERT.duration} practical C# course by ${DOMETRAIN_CSHARP_CERT.instructor} — language fundamentals, hands-on exercises, and beginner-to-intermediate C# patterns.`,
+  },
+  {
+    title: ASP_NET_COURSE.title,
+    issuer: `${ASP_NET_COURSE.platform} · ${ASP_NET_COURSE.instructor}`,
+    year: "2026",
+    status: "Completed",
+    instructor: ASP_NET_COURSE.instructor,
+    credentialUrl: ASP_NET_COURSE.playlistUrl,
+    credentialLabel: "Watch course",
+    projectUrl: ASP_NET_COURSE.projectUrl,
+    projectName: ASP_NET_COURSE.projectName,
+    detail: `Completed ${ASP_NET_COURSE.instructor}'s Game Store build-along on YouTube — REST endpoints, EF Core, DI, DTOs, and async data access. Course project: ${ASP_NET_COURSE.projectName}.`,
+  },
+  {
     title: "BSc Software Engineering",
     issuer: "Tomsk State University",
     year: "2028",
@@ -341,6 +770,14 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const PINNED_REPOS: PinnedRepo[] = [
   {
+    name: "GameStore.API",
+    description: "ASP.NET Core course capstone — Game Store REST API (Julio Casal, YouTube).",
+    url: "https://github.com/BlessedOfficial/GameStore.API",
+    language: "C#",
+    languageColor: "#178600",
+    track: "csharp",
+  },
+  {
     name: "Assign12",
     description: "ASP.NET Core coursework — first structured backend assignment.",
     url: "https://github.com/BlessedOfficial/Assign12",
@@ -355,6 +792,14 @@ export const PINNED_REPOS: PinnedRepo[] = [
     language: "C#",
     languageColor: "#178600",
     track: "csharp",
+  },
+  {
+    name: "cpp-tic-tac-toe",
+    description: "Tic-Tac-Toe skills showcase — simple start evolving into OOP, UI, and principled refactors.",
+    url: "https://github.com/BlessedOfficial/cpp-tic-tac-toe",
+    language: "C++",
+    languageColor: "#f34b7d",
+    track: "cpp",
   },
   {
     name: "cpp-projects",
@@ -382,113 +827,13 @@ export const PINNED_REPOS: PinnedRepo[] = [
   },
   {
     name: "machine-learning-assignments",
-    description: "ML workflows, guardrails, evaluation pipelines, and agent strategies.",
+    description: "Agentic ML coursework — 4 completed & marked tasks: routing, reflexion, RAG + guardrails, GSM8K eval.",
     url: "https://github.com/BlessedOfficial/machine-learning-assignments",
     language: "Python",
     languageColor: "#3572A5",
     track: "python",
   },
 ];
-
-export const CURATED_COMMITS: LearningCommit[] = [
-  {
-    sha: "b8c630b",
-    message: "ASP.NET Core first project — Assignment 12 foundation",
-    repo: "Assign12",
-    repoUrl: "https://github.com/BlessedOfficial/Assign12",
-    commitUrl: "https://github.com/BlessedOfficial/Assign12/commit/b8c630b",
-    date: "2026-05-22T08:11:51Z",
-    track: "csharp",
-    language: "C#",
-  },
-  {
-    sha: "3912c5e",
-    message: "Extended .NET assignment — Assignment 13",
-    repo: "Assign13",
-    repoUrl: "https://github.com/BlessedOfficial/Assign13",
-    commitUrl: "https://github.com/BlessedOfficial/Assign13/commit/3912c5e",
-    date: "2026-05-22T08:11:52Z",
-    track: "csharp",
-    language: "C#",
-  },
-  {
-    sha: "d6e425a",
-    message: "Add mastery plan tracker, track folders, and PreprocessorBasics",
-    repo: "cpp-projects",
-    repoUrl: "https://github.com/BlessedOfficial/cpp-projects",
-    commitUrl: "https://github.com/BlessedOfficial/cpp-projects/commit/d6e425a",
-    date: "2026-05-29T17:51:25Z",
-    track: "cpp",
-    language: "C++",
-  },
-  {
-    sha: "72f012d",
-    message: "Added tests to simulation engine",
-    repo: "LithiSim-Alpha",
-    repoUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha",
-    commitUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha/commit/72f012d",
-    date: "2026-05-08T11:08:14Z",
-    track: "cpp",
-    language: "C++",
-  },
-  {
-    sha: "a2b256d",
-    message: "Implement necessary units to have terminal logging",
-    repo: "LithiSim-Alpha",
-    repoUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha",
-    commitUrl: "https://github.com/BlessedOfficial/LithiSim-Alpha/commit/a2b256d",
-    date: "2026-05-08T09:33:31Z",
-    track: "cpp",
-    language: "C++",
-  },
-  {
-    sha: "lc0001a",
-    message: "LeetCode — Two Sum (pattern: hashing)",
-    repo: "leetcode",
-    repoUrl: PROFILE.leetcode,
-    commitUrl: PROFILE.leetcode,
-    date: "2026-04-10T10:00:00Z",
-    track: "dsa",
-    language: "DSA",
-  },
-  {
-    sha: "lc0002b",
-    message: "LeetCode — Valid Parentheses (pattern: stack)",
-    repo: "leetcode",
-    repoUrl: PROFILE.leetcode,
-    commitUrl: PROFILE.leetcode,
-    date: "2026-04-18T14:30:00Z",
-    track: "dsa",
-    language: "DSA",
-  },
-  {
-    sha: "5552bc8",
-    message: "Add hybrid input guardrails, request traces, and Task 4 eval improvements",
-    repo: "machine-learning-assignments",
-    repoUrl: "https://github.com/BlessedOfficial/machine-learning-assignments",
-    commitUrl: "https://github.com/BlessedOfficial/machine-learning-assignments/commit/5552bc8",
-    date: "2026-06-18T11:24:48Z",
-    track: "python",
-    language: "Python",
-  },
-];
-
-export const REPOS_TO_SYNC = [
-  "cpp-projects",
-  "LithiSim-Alpha",
-  "Assign12",
-  "Assign13",
-  "frontend",
-  "machine-learning-assignments",
-  "Simulations",
-];
-
-export function inferTrack(repo: string, language: string): LearningCommit["track"] {
-  if (repo === "Assign12" || repo === "Assign13" || language === "C#") return "csharp";
-  if (repo === "cpp-projects" || repo === "LithiSim-Alpha" || language === "C++") return "cpp";
-  if (language === "Python") return "python";
-  return "other";
-}
 
 export function levelColor(level: string) {
   if (level === "Expert" || level === "Advanced") return "#3fb950";

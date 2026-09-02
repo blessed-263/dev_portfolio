@@ -44,6 +44,25 @@ const brandReveal = {
 export const INTRO_SLIDE_DURATION_S = 0.72;
 export const INTRO_HANDOFF_DELAY_S = 1.95;
 export const INTRO_DURATION_MS = Math.round((INTRO_HANDOFF_DELAY_S + INTRO_SLIDE_DURATION_S) * 1000);
+export const INTRO_STORAGE_KEY = "bcodes-portfolio-intro-seen";
+
+export function hasSeenIntro(): boolean {
+  if (typeof window === "undefined") return true;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  try {
+    return localStorage.getItem(INTRO_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markIntroSeen(): void {
+  try {
+    localStorage.setItem(INTRO_STORAGE_KEY, "1");
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 const corners = [
   { className: "top-5 left-5 md:top-8 md:left-8 border-t border-l", delay: 0.05 },

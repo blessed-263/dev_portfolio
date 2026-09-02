@@ -1,235 +1,221 @@
-import { motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { PROJECTS, formatProjectStatus } from "../data/projects";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useCallback, useState } from "react";
+import { PROJECTS, formatProjectStatus, type Project } from "../data/projects";
+import { PROFILE } from "../data/devResume";
 import { CountUp } from "./CountUp";
-import { HeroSlideButton } from "./HeroSlideButton";
+import { DirectionalLink } from "./DirectionalLink";
 
-const HERO_TITLES = ["AMPEX", "YOU & ME AFRICA", "YOU & ME GALLERY"] as const;
+const HERO_TITLES = ["YOU & ME AFRICA", "YOU & ME GALLERY"] as const;
 const HERO_PROJECTS = HERO_TITLES.map((title) => PROJECTS.find((p) => p.title === title)).filter(
-  (project): project is (typeof PROJECTS)[number] => Boolean(project),
+  (project): project is Project => Boolean(project),
 );
 
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function statusBadgeClass(status: Project["status"]) {
+  if (status === "LIVE") {
+    return "bg-[var(--color-text-primary)] text-[var(--color-bg)]";
+  }
+  if (status === "CONCEPT") {
+    return "border border-dashed border-[var(--color-text-primary)] text-[var(--color-text-primary)] bg-black/[0.03]";
+  }
+  return "border border-[var(--color-border)] text-[var(--color-text-secondary)]";
+}
+
 export function Hero() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 });
+  const project = HERO_PROJECTS[activeIndex];
 
-  const updateActiveIndex = useCallback(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const slides = Array.from(container.children) as HTMLElement[];
-    if (!slides.length) return;
-
-    const containerCenter = container.scrollLeft + container.clientWidth / 2;
-    let closest = 0;
-    let closestDistance = Number.POSITIVE_INFINITY;
-
-    slides.forEach((slide, index) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const distance = Math.abs(containerCenter - slideCenter);
-      if (distance < closestDistance) {
-        closestDistance = distance;
-        closest = index;
-      }
-    });
-
-    setActiveIndex(closest);
+  const goPrev = useCallback(() => {
+    setActiveIndex((i) => (i - 1 + HERO_PROJECTS.length) % HERO_PROJECTS.length);
   }, []);
 
-  const scrollToIndex = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const slide = container.children[index] as HTMLElement | undefined;
-    if (!slide) return;
-
-    setActiveIndex(index);
-    slide.scrollIntoView({ behavior, block: "nearest", inline: "center" });
-
-    if (!("onscrollend" in container)) {
-      window.setTimeout(updateActiveIndex, behavior === "smooth" ? 450 : 0);
-    }
-  }, [updateActiveIndex]);
-
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const onScroll = () => {
-      if (dragState.current.active) updateActiveIndex();
-    };
-
-    updateActiveIndex();
-    container.addEventListener("scroll", onScroll, { passive: true });
-    container.addEventListener("scrollend", updateActiveIndex);
-    window.addEventListener("resize", updateActiveIndex);
-
-    return () => {
-      container.removeEventListener("scroll", onScroll);
-      container.removeEventListener("scrollend", updateActiveIndex);
-      window.removeEventListener("resize", updateActiveIndex);
-    };
-  }, [updateActiveIndex]);
-
-  const handleSlide = () => {
-    const nextIndex = (activeIndex + 1) % HERO_PROJECTS.length;
-    scrollToIndex(nextIndex);
-  };
-
-  const nextIndex = (activeIndex + 1) % HERO_PROJECTS.length;
-  const nextProject = HERO_PROJECTS[nextIndex];
-
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    dragState.current = {
-      active: true,
-      startX: e.clientX,
-      scrollLeft: container.scrollLeft,
-    };
-    setIsDragging(true);
-    container.setPointerCapture(e.pointerId);
-  };
-
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.active) return;
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const delta = e.clientX - dragState.current.startX;
-    container.scrollLeft = dragState.current.scrollLeft - delta;
-  };
-
-  const endDrag = (e: PointerEvent<HTMLDivElement>) => {
-    dragState.current.active = false;
-    setIsDragging(false);
-    scrollContainerRef.current?.releasePointerCapture(e.pointerId);
-    updateActiveIndex();
-  };
+  const goNext = useCallback(() => {
+    setActiveIndex((i) => (i + 1) % HERO_PROJECTS.length);
+  }, []);
 
   return (
-    <section className="relative min-h-[90vh] flex flex-col lg:flex-row pt-32 pb-4 overflow-hidden px-6 md:px-12 bg-transparent">
-      <div className="w-full lg:w-[45%] relative flex flex-col justify-between z-10 pt-12 md:pt-20">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex items-center gap-4 text-[10px] font-sans tracking-[0.2em] uppercase text-[var(--color-text-secondary)]"
-        >
-          <span>
-            <CountUp value={PROJECTS.length} pad={2} className="font-mono text-[var(--color-text-primary)]" />{" "}
-            Projects
-          </span>
-          <span className="w-1 h-1 rounded-full bg-[var(--color-border)]" />
-          <span>2026 Collection</span>
-        </motion.div>
+    <section
+      id="top"
+      className="relative overflow-hidden border-b border-[var(--color-border)] px-6 md:px-12 pt-28 md:pt-32 pb-16 md:pb-20"
+    >
+      <div
+        className="pointer-events-none absolute -right-24 top-20 h-[420px] w-[420px] rounded-full opacity-[0.35] blur-3xl"
+        style={{
+          background: "radial-gradient(circle, rgba(17,17,17,0.06) 0%, transparent 70%)",
+        }}
+        aria-hidden
+      />
 
-        <div className="hidden lg:flex absolute -left-10 top-[45%] -rotate-90 origin-left items-center gap-4 text-[10px] font-sans tracking-[0.2em] uppercase text-[var(--color-text-secondary)]">
-          Drag to explore <span className="text-xl leading-none font-light text-black">+</span>
-        </div>
+      <div className="relative max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-start min-h-0">
+        <div className="lg:col-span-5 flex flex-col justify-center lg:sticky lg:top-28">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease }}
+            className="flex items-center gap-3 mb-8"
+          >
+            <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
+              Blessed Nyathi
+            </span>
+            <span className="h-px w-8 bg-[var(--color-border)]" aria-hidden />
+            <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--color-text-secondary)]">
+              <CountUp value={PROJECTS.length} pad={2} /> projects
+            </span>
+          </motion.div>
 
-        <div className="mt-auto pb-12 lg:pb-0 z-20">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-serif text-[clamp(6rem,18vw,22rem)] font-black leading-[0.7] tracking-tighter text-[var(--color-text-primary)] -ml-4 md:-ml-8 lg:-ml-12 drop-shadow-sm"
+            transition={{ duration: 0.6, ease }}
+            className="font-serif text-[clamp(4.5rem,16vw,10.5rem)] font-black leading-[0.82] tracking-tighter text-[var(--color-text-primary)]"
           >
-            dev.
+            dev<span className="text-[var(--color-text-secondary)]">.</span>
           </motion.h1>
-        </div>
-      </div>
 
-      <HeroSlideButton
-        activeIndex={activeIndex}
-        total={HERO_PROJECTS.length}
-        nextProject={nextProject}
-        onSlide={handleSlide}
-      />
-
-      <div
-        ref={scrollContainerRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        className={`w-full lg:w-[55%] flex gap-8 lg:pl-16 h-full items-end pb-8 overflow-x-auto snap-x snap-mandatory hide-scrollbar select-none ${
-          isDragging ? "cursor-grabbing" : "cursor-grab"
-        }`}
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        {HERO_PROJECTS.map((project, index) => {
-          const isActive = index === activeIndex;
-
-          return (
-          <motion.a
-            key={project.title}
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{
-              opacity: 1,
-              x: 0,
-              scale: isActive ? 1.05 : 0.96,
-            }}
-            transition={{
-              opacity: { duration: 0.8, delay: 0.2 + index * 0.2 },
-              x: { duration: 0.8, delay: 0.2 + index * 0.2 },
-              scale: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-            }}
-            className={`min-w-[280px] md:min-w-[340px] flex flex-col gap-6 snap-center group pb-2 origin-bottom ${
-              index === HERO_PROJECTS.length - 1 ? "pr-12" : ""
-            } ${isActive ? "z-10" : "z-0"}`}
-            draggable={false}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease }}
+            className="mt-5 font-serif text-xl md:text-[1.65rem] leading-snug text-[var(--color-text-primary)] max-w-md"
           >
-            <div
-              className={`aspect-[3/4] w-full border overflow-hidden relative transition-[border-color,box-shadow] duration-500 ${
-                isActive
-                  ? "border-[var(--color-text-primary)] shadow-[0_24px_48px_rgba(0,0,0,0.12)]"
-                  : "border-[var(--color-border)]"
-              }`}
+            {PROFILE.headline}
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14, ease }}
+            className="mt-4 font-sans text-sm leading-relaxed text-[var(--color-text-secondary)] max-w-sm"
+          >
+            Building live platforms for events, housing, elections, and fintech — based in {PROFILE.location}.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.2, ease }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            <DirectionalLink
+              href="#projects"
+              className="inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.18em] bg-[var(--color-text-primary)] text-[var(--color-bg)] px-5 py-2.5 rounded-full hover:opacity-85 transition-opacity"
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className={`w-full h-full object-cover transition-all duration-700 ease-out pointer-events-none ${
-                  isActive
-                    ? "grayscale-0 opacity-100 scale-105"
-                    : "grayscale opacity-75 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-90"
-                }`}
-              />
-              <span
-                className={`absolute top-3 left-3 font-sans text-[10px] tracking-[0.15em] px-2 py-1 bg-white/80 backdrop-blur-sm border border-[var(--color-border)] ${
-                  project.status === "CONCEPT" ? "normal-case" : "uppercase"
-                }`}
+              View work
+            </DirectionalLink>
+            <DirectionalLink
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.18em] border border-[var(--color-border)] px-5 py-2.5 rounded-full hover:border-[var(--color-text-primary)] transition-colors"
+            >
+              GitHub <ArrowUpRight size={12} aria-hidden />
+            </DirectionalLink>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease }}
+          className="lg:col-span-7 flex flex-col lg:pt-16 xl:pt-20"
+        >
+          <div className="flex items-center justify-between gap-4 mb-5">
+            <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)]">
+              Featured work
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={goPrev}
+                className="w-8 h-8 flex items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] transition-colors"
+                aria-label="Previous project"
               >
-                {formatProjectStatus(project.status)}
+                <ChevronLeft size={16} aria-hidden />
+              </button>
+              <span className="font-mono text-[10px] text-[var(--color-text-secondary)] tabular-nums min-w-[3.5rem] text-center">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(HERO_PROJECTS.length).padStart(2, "0")}
               </span>
-            </div>
-            <div>
-              <h4
-                className={`font-sans text-[10px] uppercase tracking-[0.2em] mb-2 transition-colors duration-300 ${
-                  isActive ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-secondary)]"
-                }`}
+              <button
+                type="button"
+                onClick={goNext}
+                className="w-8 h-8 flex items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] transition-colors"
+                aria-label="Next project"
               >
-                {project.category}
-              </h4>
-              <h3
-                className={`font-serif text-2xl md:text-3xl mb-1 transition-colors duration-300 ${
-                  isActive ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-primary)]/70"
-                }`}
-              >
-                {project.title}
-              </h3>
-              <p className="font-serif italic text-sm text-[var(--color-text-secondary)]">— {project.year}</p>
+                <ChevronRight size={16} aria-hidden />
+              </button>
             </div>
-          </motion.a>
-          );
-        })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.a
+              key={project.title}
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease }}
+              className="group flex flex-col border border-[var(--color-border)] bg-[var(--color-surface)] h-[360px] sm:h-[400px] md:h-[440px] relative overflow-hidden"
+            >
+              <div className="flex justify-between items-start p-5 md:p-6 z-10">
+                <span className="font-sans text-[10px] uppercase tracking-[0.15em] px-2 py-1 border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+                  {project.category}
+                </span>
+                <span
+                  className={`font-sans text-[10px] tracking-[0.15em] px-2 py-1 ${statusBadgeClass(project.status)} ${
+                    project.status === "CONCEPT" ? "normal-case" : "uppercase"
+                  }`}
+                >
+                  {formatProjectStatus(project.status)}
+                </span>
+              </div>
+
+              <div className="absolute inset-x-5 md:inset-x-6 top-[4.5rem] bottom-[5.5rem] overflow-hidden bg-[#f8f8f8]">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-contain object-center grayscale opacity-90 group-hover:scale-[1.03] group-hover:grayscale-0 transition-all duration-700 ease-out"
+                />
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 z-10 flex items-end justify-between gap-4 bg-gradient-to-t from-[var(--color-surface)] via-[var(--color-surface)] to-transparent pt-10">
+                <div className="min-w-0">
+                  <h2 className="font-sans text-lg md:text-xl uppercase tracking-wider text-[var(--color-text-primary)] truncate">
+                    {project.title}
+                  </h2>
+                  <p className="font-serif italic text-sm text-[var(--color-text-secondary)]">{project.year}</p>
+                </div>
+                <span className="shrink-0 w-10 h-10 flex items-center justify-center rounded-full border border-[var(--color-border)] group-hover:bg-[var(--color-text-primary)] group-hover:text-[var(--color-bg)] group-hover:border-[var(--color-text-primary)] transition-colors">
+                  <ArrowUpRight size={16} aria-hidden />
+                </span>
+              </div>
+            </motion.a>
+          </AnimatePresence>
+
+          <div className="mt-5 flex items-center justify-center gap-2">
+            {HERO_PROJECTS.map((item, index) => {
+              const active = index === activeIndex;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show ${item.title}`}
+                  aria-current={active ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    active
+                      ? "w-8 bg-[var(--color-text-primary)]"
+                      : "w-1.5 bg-[var(--color-border)] hover:bg-[var(--color-text-secondary)]"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

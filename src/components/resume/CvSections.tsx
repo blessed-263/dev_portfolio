@@ -6,11 +6,12 @@ import {
   EDUCATION,
   PROFILE,
   SKILL_CATEGORIES,
-  SKILL_TRACKS,
   SPOKEN_LANGUAGES,
   levelColor,
 } from "../../data/devResume";
+import { LanguageSkillsTree } from "./LanguageSkillsTree";
 
+export { LanguageSkillsTree };
 function LevelBadge({ level }: { level: string }) {
   return (
     <span
@@ -61,54 +62,6 @@ export function SkillsMatrix() {
                 </li>
               ))}
             </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function CoreTracks() {
-  return (
-    <div className="gh-card">
-      <div className="gh-card-header">
-        <span>Core Learning Tracks</span>
-        <a href={PROFILE.leetcode} target="_blank" rel="noreferrer" style={{ fontSize: 12 }}>
-          LeetCode profile →
-        </a>
-      </div>
-      <div className="gh-card-body">
-        {SKILL_TRACKS.map((track) => (
-          <div key={track.id} className="gh-track-block">
-            <div className="gh-skill-label">
-              <span>
-                <strong>{track.name}</strong>
-                <span className="gh-track-pill">{track.level}</span>
-              </span>
-              <span>{track.progress}%</span>
-            </div>
-            <div className="gh-skill-bar">
-              <div
-                className="gh-skill-fill"
-                style={{ width: `${track.progress}%`, background: track.color }}
-              />
-            </div>
-            <p className="gh-track-desc">{track.description}</p>
-            <p className="gh-track-focus">
-              <strong>Current focus:</strong> {track.currentFocus}
-            </p>
-            <ul className="gh-bullet-list">
-              {track.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="gh-topics">
-              {track.topics.map((topic) => (
-                <span key={topic} className="gh-topic">
-                  {topic}
-                </span>
-              ))}
-            </div>
           </div>
         ))}
       </div>
@@ -211,7 +164,7 @@ export function CertificationsSection() {
       </div>
       <div className="gh-card-body">
         {CERTIFICATIONS.map((cert) => (
-          <div key={cert.title} className="gh-cert-item">
+          <div key={`${cert.title}-${cert.issuer}`} className="gh-cert-item">
             <div className="gh-cert-title">
               {cert.title}
               <span
@@ -223,17 +176,45 @@ export function CertificationsSection() {
               </span>
             </div>
             <div className="gh-cert-meta">
-              {cert.issuer} · {cert.year}
+              {cert.issuer}
+              {cert.instructor && ` · ${cert.instructor}`}
+              {" · "}
+              {cert.year}
+              {cert.completedAt && ` · Completed ${cert.completedAt}`}
+              {cert.certificateId && (
+                <>
+                  {" · "}
+                  <span className="gh-cert-id">ID {cert.certificateId}</span>
+                </>
+              )}
               {cert.credentialUrl && (
                 <>
                   {" · "}
                   <a href={cert.credentialUrl} target="_blank" rel="noreferrer">
-                    Verify
+                    {cert.credentialLabel ?? "View certificate"}
+                  </a>
+                </>
+              )}
+              {cert.projectUrl && (
+                <>
+                  {" · "}
+                  <a href={cert.projectUrl} target="_blank" rel="noreferrer">
+                    {cert.projectName ? `${cert.projectName} ↗` : "View project ↗"}
                   </a>
                 </>
               )}
             </div>
             {cert.detail && <p className="gh-track-desc">{cert.detail}</p>}
+            {cert.imageUrl && (
+              <a
+                href={cert.credentialUrl ?? cert.imageUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="gh-cert-image-link"
+              >
+                <img src={cert.imageUrl} alt={`${cert.title} certificate`} className="gh-cert-image" />
+              </a>
+            )}
           </div>
         ))}
       </div>

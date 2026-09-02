@@ -16,7 +16,7 @@ export function formatProjectStatus(status: Project["status"]): string {
 export const PROJECTS: Project[] = [
   {
     title: "AMALGAMATE",
-    category: "Creative Engineering Studio",
+    category: "Concept",
     year: "2026",
     status: "CONCEPT",
     image: "/projects/amalgamate.png",
@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "AMPEX",
-    category: "Events / Ticketing",
+    category: "Events",
     year: "2026",
     status: "LIVE",
     image: "/projects/ampex.png",
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "MACROBANDS",
-    category: "Customs / Logistics",
+    category: "Business",
     year: "2026",
     status: "LIVE",
     image: "/projects/macrobands.webp",
@@ -49,7 +49,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "ELTIAR WELLNESS",
-    category: "Wellness Proposal",
+    category: "Events",
     year: "2026",
     status: "PROPOSAL",
     image: "/projects/eltiar.jpg",
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "YOU & ME AFRICA",
-    category: "Culture / Events",
+    category: "Events",
     year: "2026",
     status: "LIVE",
     image: "/projects/you-me-africa.jpg",
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "YOU & ME GALLERY",
-    category: "Photo Gallery",
+    category: "Events",
     year: "2026",
     status: "LIVE",
     image: "/projects/you-me-gallery.jpeg",
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "ACCOLINK",
-    category: "Student Housing",
+    category: "Platforms",
     year: "2026",
     status: "LIVE",
     image: "/projects/accolink.jpeg",
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "ZISAR ELECTIONS",
-    category: "Election Portal",
+    category: "Platforms",
     year: "2026",
     status: "LIVE",
     image: "/projects/zisar.jpg",
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "MALACHI",
-    category: "Private Finance",
+    category: "Platforms",
     year: "2026",
     status: "LIVE",
     image: "/projects/malachi.png",
@@ -115,4 +115,5 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const PROJECT_CATEGORIES = [...new Set(PROJECTS.map((p) => p.category))];
+/** Filter tabs — fixed order, fewer broad groups */
+export const PROJECT_CATEGORIES = ["Events", "Platforms", "Business", "Concept"] as const;
