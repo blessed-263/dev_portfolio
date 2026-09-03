@@ -1,14 +1,21 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import heroPortrait from "../assets/hero-portrait.jpg";
-import { PROJECTS } from "../data/projects";
 import { PROFILE } from "../data/devResume";
-import { CountUp } from "./CountUp";
 import { DirectionalLink } from "./DirectionalLink";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const visionWords = ["Big Vision", "Big God"] as const;
 
 export function Hero() {
+  const [visionI, setVisionI] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setVisionI((v) => (v + 1) % visionWords.length), 2800);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section
       id="top"
@@ -24,21 +31,6 @@ export function Hero() {
 
       <div className="relative max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center min-h-0 lg:min-h-[min(72vh,700px)]">
         <div className="lg:col-span-5 flex flex-col justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease }}
-            className="flex items-center gap-3 mb-8"
-          >
-            <span className="font-sans text-[10px] uppercase tracking-[0.22em] text-[var(--color-text-secondary)]">
-              Blessed Nyathi
-            </span>
-            <span className="h-px w-8 bg-[var(--color-border)]" aria-hidden />
-            <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--color-text-secondary)]">
-              <CountUp value={PROJECTS.length} pad={2} /> projects
-            </span>
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -98,13 +90,27 @@ export function Hero() {
           <div className="relative w-full max-w-[560px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface)]">
             <img
               src={heroPortrait}
-              alt="Small boy, big vision — Dream. Code. Build."
+              alt="Small boy, Big Vision, Big God — Dream. Code. Build."
               className="block w-full h-auto object-cover object-center select-none"
               draggable={false}
             />
           </div>
-          <p className="mt-4 font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)]">
-            Small boy, big vision.
+          <p className="mt-4 flex items-center justify-center gap-1.5 font-sans text-[10px] uppercase tracking-[0.2em] text-[var(--color-text-secondary)]">
+            <span>Small boy,</span>
+            <span className="relative inline-grid min-w-[7.5rem] place-items-center text-center">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={visionWords[visionI]}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.35, ease }}
+                  className="col-start-1 row-start-1 text-[var(--color-text-primary)]"
+                >
+                  {visionWords[visionI]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </p>
         </motion.div>
       </div>

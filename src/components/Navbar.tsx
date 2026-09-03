@@ -32,6 +32,9 @@ export function Navbar() {
           <DirectionalLink href="#skills" className="hover:opacity-60 transition-opacity">
             Expertise
           </DirectionalLink>
+          <DirectionalLink href="/experience" className="hover:opacity-60 transition-opacity">
+            Experience
+          </DirectionalLink>
           <DirectionalLink href="#contact" className="hover:opacity-60 transition-opacity">
             Contact
           </DirectionalLink>

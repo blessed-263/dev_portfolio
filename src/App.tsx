@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import DevResumePage from "./pages/DevResumePage";
+import ExperiencePage from "./pages/ExperiencePage";
 import LanguageHubPage from "./pages/LanguageHubPage";
 import SkillTopicPage from "./pages/SkillTopicPage";
 import PortfolioPage from "./pages/PortfolioPage";
@@ -12,6 +13,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path={HIDDEN_RESUME_PATH} element={<DevResumePage />} />
+        <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/languages" element={<Navigate to="/#skills" replace />} />
         <Route path="/languages/:langId" element={<LanguageHubPage />} />
         <Route path="/topics/:topicId" element={<SkillTopicPage />} />

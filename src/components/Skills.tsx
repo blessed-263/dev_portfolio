@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { languageHubPath, type LanguageHubId } from "../data/languageHubs";
 import { skillTopicPath } from "../data/skillTopics";
 import { EducationPanel } from "./EducationPanel";
+import { ExperiencePanel } from "./ExperiencePanel";
 import { IconBadge } from "./IconBadge";
 
 const PROGRAMMING_LANGUAGE_LINKS: { id: LanguageHubId; label: string }[] = [
@@ -102,6 +103,7 @@ export function Skills() {
             cybersecurity awareness, and simulation-driven problem solving.
           </p>
           <EducationPanel />
+          <ExperiencePanel />
         </motion.div>
 
         <div className="w-full lg:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-y-16 gap-x-8">
