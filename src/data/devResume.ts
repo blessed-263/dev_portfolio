@@ -135,7 +135,7 @@ export const PROFILE = {
   username: GITHUB_USERNAME,
   title: "Software Engineering Student · Full-Stack Developer",
   headline: "Software engineering student building toward backend and full-stack development",
-  bio: "BSc Software Engineering student at Tomsk State University with hands-on experience shipping client-facing products across events, logistics, housing, and fintech. Primary focus: C#, C++, WinForms, ASP.NET Core (GameStore.API), React, and system design.",
+  bio: "BSc Software Engineering student at Tomsk State University with hands-on experience shipping client-facing products across events, logistics, housing, and elections. Primary focus: C#, C++, WinForms, ASP.NET Core (GameStore.API), React, and system design.",
   location: "Tomsk, Russia",
   nationality: "Zimbabwe",
   email: "dev@bcodes.co.za",

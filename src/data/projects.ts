@@ -278,38 +278,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: "MALACHI",
-    category: "Platforms",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/malachi.png",
-    link: "https://malachi-iota.vercel.app/",
-    description:
-      "A privacy-first personal wealth dashboard for managing wallets, ventures, invoices, and loan agreements. Malachi is positioned as a private command node for personal finance, combining local-first data control with structured documents and institutional-grade financial workflows.",
-    tech: ["React", "Vite", "Tailwind CSS", "Supabase", "Redux Toolkit"],
-    implemented: [
-      "Dashboard for wallets, ventures, invoices, and loan agreements",
-      "Redux Toolkit store for structured financial app state",
-      "Supabase persistence for accounts and documents",
-      "Privacy-first positioning with local-first / controlled data flows",
-      "Document-oriented UI for invoices and loan agreements",
-    ],
-    learnt: [
-      "Modelling personal finance domains (wallets, invoices, loans) in app state",
-      "When Redux Toolkit earns its keep vs lighter local state",
-      "Privacy as a product requirement — what you store, where, and why",
-      "Building dashboards that feel like a command node, not a marketing page",
-    ],
-    concepts: [
-      "Redux Toolkit & normalised state",
-      "Domain modelling (finance)",
-      "Privacy-first architecture",
-      "CRUD dashboards",
-      "Document workflows",
-      "Local-first / controlled sync",
-    ],
-  },
-  {
     title: "LABVS",
     category: "Platforms",
     year: "2026",

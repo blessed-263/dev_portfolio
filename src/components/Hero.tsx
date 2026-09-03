@@ -55,7 +55,7 @@ export function Hero() {
             transition={{ duration: 0.45, delay: 0.14, ease }}
             className="mt-4 font-sans text-sm leading-relaxed text-[var(--color-text-secondary)] max-w-sm"
           >
-            Building live platforms for events, housing, elections, and fintech — based in {PROFILE.location}.
+            Building live platforms for events, housing, elections, and labs — based in {PROFILE.location}.
           </motion.p>
 
           <motion.div

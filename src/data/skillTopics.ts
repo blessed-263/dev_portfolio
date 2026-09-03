@@ -56,20 +56,19 @@ export const SKILL_TOPICS: SkillTopic[] = [
         "Coursework in cybersecurity fundamentals and software testing, applied to production auth, privacy, and trust-sensitive products.",
       implemented: [
         "Auth-backed election access workflows on ZISAR Elections",
-        "Privacy-first data posture on the Malachi wealth dashboard",
+        "Authenticated lab staff access on LABVS for Lalapanzi Beverages",
         "Secure coding and threat-awareness practices from TSU Cybersecurity Fundamentals",
         "Testing discipline from Software Testing applied to sensitive flows",
       ],
       learnt: [
         "Security UX is part of the product — login and vote flows must feel intentional",
-        "Privacy requirements change what you store, where, and why",
+        "Production auth for non-developer operators still needs clear threat boundaries",
         "Classroom threat models map directly onto client platforms with real users",
       ],
       concepts: [
         "Authentication & sessions",
         "Threat modelling",
         "Secure coding basics",
-        "Privacy-first architecture",
         "Access control",
         "Trust-centred UI",
       ],
@@ -81,7 +80,7 @@ export const SKILL_TOPICS: SkillTopic[] = [
     ],
     live: [
       fromProject("ZISAR ELECTIONS", "Auth-backed voting portal"),
-      fromProject("MALACHI", "Privacy-first finance dashboard"),
+      fromProject("LABVS", "Auth-backed lab desktop app"),
     ].filter(Boolean) as TopicLink[],
   },
   {
