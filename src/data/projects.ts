@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
     category: "Nonprofit",
     year: "2026",
     status: "PROPOSAL",
-    image: "/projects/lasa-legacy.jpg",
+    image: "/projects/lasa.webp",
     link: "https://lasa-five.vercel.app/index.html",
     description:
       "A nonprofit website proposal for Lawyers for the Arts South Africa (LASA) — legal education and advocacy for creatives, with programmes, media coverage, and clear pathways to legal support. Public benefit and Section 18A positioning; not a law firm.",
@@ -69,7 +69,7 @@ export const PROJECTS: Project[] = [
     category: "Events",
     year: "2026",
     status: "PROPOSAL",
-    image: "/projects/eltiar.jpg",
+    image: "/projects/eltiar.webp",
     link: "https://eltiar.vercel.app/",
     description:
       "A polished website proposal for Eltiar Wellness, a holistic movement brand centered on Pilates, breathwork, sound baths, community, and embodied living. This concept was presented as a client proposal and was not used by the client.",
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     category: "Business",
     year: "2026",
     status: "LIVE",
-    image: "/projects/reoxy-card.jpg",
+    image: "/projects/reoxy.webp",
     link: "https://reoxy.co.zw/",
     description:
       "AO ReOxy — a live platform for certified translations and official receipts that are sealed, dated, and verifiable. Built for universities, embassies, employers, and visa files that need institution-grade paperwork.",
@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     category: "Business",
     year: "2026",
     status: "LIVE",
-    image: "/projects/macrobands.webp",
+    image: "/projects/macrobands-card.webp",
     link: "https://www.macrobands.co.za/",
     description:
       "A customs clearing and border logistics website for Macrobands Pvt Ltd, headquartered in Beitbridge. The site positions the company across the SA-Zimbabwe corridor, covering customs brokering, road freight, supply chain strategy, and route visibility from Musina through Beitbridge to Harare, Mutare, Chirundu, and Nyamapanda.",
@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
     category: "Events",
     year: "2026",
     status: "LIVE",
-    image: "/projects/you-me-africa.jpg",
+    image: "/projects/you-me-africa.webp",
     link: "https://you-me-lake.vercel.app/",
     description:
       "A warm event landing page for a cultural gathering built around music, food, conversation, and community. The page presents The Harvest Table Experience, The After Lunch Gathering, event details for Rosebank, Johannesburg, and a countdown to doors opening.",
