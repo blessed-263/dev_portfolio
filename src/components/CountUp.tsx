@@ -1,4 +1,4 @@
-import { useSpring } from "motion/react";
+import { animate, useMotionValue, useMotionValueEvent } from "motion/react";
 import { useEffect, useState } from "react";
 
 type CountUpProps = {
@@ -7,16 +7,25 @@ type CountUpProps = {
   pad?: number;
 };
 
+function format(value: number, pad: number) {
+  return String(Math.round(value)).padStart(pad, "0");
+}
+
 export function CountUp({ value, className = "", pad = 2 }: CountUpProps) {
-  const spring = useSpring(0, { stiffness: 80, damping: 20 });
-  const [display, setDisplay] = useState("0".repeat(pad));
+  const motionValue = useMotionValue(0);
+  const [display, setDisplay] = useState(() => format(0, pad));
+
+  useMotionValueEvent(motionValue, "change", (latest) => {
+    setDisplay(format(latest, pad));
+  });
 
   useEffect(() => {
-    spring.set(value);
-    return spring.on("change", (v) => {
-      setDisplay(String(Math.round(v)).padStart(pad, "0"));
+    const controls = animate(motionValue, value, {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
     });
-  }, [spring, value, pad]);
+    return controls.stop;
+  }, [motionValue, value]);
 
   return <span className={className}>{display}</span>;
 }

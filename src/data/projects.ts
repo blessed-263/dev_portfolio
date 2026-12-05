@@ -21,69 +21,107 @@ export function formatProjectStatus(status: Project["status"]): string {
   return status === "CONCEPT" ? "concept" : status;
 }
 
+export function getProjectSlug(project: Project | string): string {
+  const title = typeof project === "string" ? project : project.title;
+  return title
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find((project) => getProjectSlug(project) === slug);
+}
+
 export const PROJECTS: Project[] = [
   {
-    title: "AMALGAMATE",
-    category: "Concept",
+    title: "LASA",
+    category: "Nonprofit",
     year: "2026",
-    status: "CONCEPT",
-    image: "/projects/amalgamate.png",
-    link: "https://amalgamate-gold.vercel.app/",
+    status: "PROPOSAL",
+    image: "/projects/lasa-legacy.jpg",
+    link: "https://lasa-five.vercel.app/index.html",
     description:
-      "A global creative engineering studio concept — architecting supreme identities across brand architecture, luxury commerce, mobile experience, and strategic insight. The current Vercel preview showcases the vision; the full platform roadmap is planned for implementation.",
-    tech: ["React", "Next.js", "Tailwind CSS", "Supabase", "MedusaJS", "Vercel"],
+      "A nonprofit website proposal for Lawyers for the Arts South Africa (LASA) — legal education and advocacy for creatives, with programmes, media coverage, and clear pathways to legal support. Public benefit and Section 18A positioning; not a law firm.",
+    tech: ["HTML", "CSS", "JavaScript", "Vercel"],
     implemented: [
-      "Multi-section brand studio landing with editorial typography and section storytelling",
-      "Next.js app structure prepared for commerce, studio, and insight verticals",
-      "Visual system for luxury positioning — spacing, type hierarchy, and restrained motion",
-      "Vercel preview deploy of the concept site as a client-facing pitch surface",
-      "Architecture sketch tying MedusaJS commerce and Supabase-backed content into one studio platform",
+      "Full organizational site for LASA with hero, programmes, audience, sponsors, and media",
+      "Clear CTAs for legal support and programmes without presenting LASA as a law firm",
+      "Editorial storytelling for advocacy, IP education, and creative-sector partnerships",
+      "Vercel preview deploy for client and stakeholder review",
     ],
     learnt: [
-      "How to turn a studio brand into a product architecture without shipping every module first",
-      "Next.js routing and layout patterns suited to multi-vertical marketing sites",
-      "Balancing concept vision with a credible technical roadmap (commerce + CMS + auth later)",
-      "Designing for luxury brands: quieter UI, stronger type, fewer decorative effects",
+      "Nonprofit sites need trust, clarity, and accurate legal framing above flash",
+      "Balancing arts warmth with institutional credibility in type and layout",
+      "Structuring multi-audience content (artists, partners, media) on one homepage",
     ],
     concepts: [
-      "Brand architecture",
-      "Headless commerce (MedusaJS)",
-      "Content + commerce split",
-      "Concept-to-MVP roadmap",
-      "Editorial UI systems",
-      "App Router layouts",
+      "Nonprofit information architecture",
+      "Advocacy / education marketing",
+      "Trust-centred institutional UI",
+      "Section storytelling",
+      "Client proposal workflow",
     ],
   },
   {
-    title: "AMPEX",
+    title: "ELTIAR WELLNESS",
     category: "Events",
     year: "2026",
-    status: "LIVE",
-    image: "/projects/ampex.png",
-    link: "https://www.ampex.store/",
+    status: "PROPOSAL",
+    image: "/projects/eltiar.jpg",
+    link: "https://eltiar.vercel.app/",
     description:
-      "A refined event ticketing platform for discovering and purchasing tickets across music, sports, arts, social, corporate, workshops, and parties. AmpEx supports live streaming, curated host discovery, and a polished checkout experience — whether guests buy on ampex. or on an organiser's own site.",
-    tech: ["React", "Vite", "Tailwind CSS", "Stripe", "Framer Motion", "Vercel"],
+      "A polished website proposal for Eltiar Wellness, a holistic movement brand centered on Pilates, breathwork, sound baths, community, and embodied living. This concept was presented as a client proposal and was not used by the client.",
+    tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Lucide"],
     implemented: [
-      "Event discovery UI across categories (music, sports, arts, corporate, workshops, parties)",
-      "Ticket purchase flow with Stripe checkout integration",
-      "Host / organiser discovery and event presentation surfaces",
-      "Motion-driven landing and product polish with Framer Motion",
-      "Responsive storefront deploy on Vercel for production traffic",
+      "Full wellness brand proposal site (Pilates, breathwork, sound baths, community)",
+      "Section flow for offerings, atmosphere, and call-to-action",
+      "Soft motion and iconography suited to a holistic movement brand",
+      "Vercel-hosted proposal URL for client review",
     ],
     learnt: [
-      "Payment UX: keeping checkout short while staying clear about fees and confirmation",
-      "Structuring multi-category catalogs without overwhelming the first screen",
-      "Integrating third-party payments (Stripe) into a React SPA",
-      "Using motion for hierarchy and trust, not decoration noise",
+      "How to pitch a complete visual + UX direction before a client commits",
+      "Matching motion and tone to wellness / embodied living brands",
+      "Accepting proposal outcomes — shipping a strong concept even when unused",
+      "Packaging a site so non-technical clients can evaluate it quickly",
     ],
     concepts: [
-      "E-commerce checkout",
-      "Payment gateway integration",
-      "Catalog filtering",
-      "Marketplace / organiser model",
-      "SPA state for purchase flows",
-      "Conversion-oriented UI",
+      "Client proposal workflow",
+      "Brand moodboarding in code",
+      "Landing page narrative arcs",
+      "Icon systems (Lucide)",
+      "Soft-motion interaction design",
+      "Pitchable MVP sites",
+    ],
+  },
+  {
+    title: "REOXY",
+    category: "Business",
+    year: "2026",
+    status: "LIVE",
+    image: "/projects/reoxy-card.jpg",
+    link: "https://reoxy.co.zw/",
+    description:
+      "AO ReOxy — a live platform for certified translations and official receipts that are sealed, dated, and verifiable. Built for universities, embassies, employers, and visa files that need institution-grade paperwork.",
+    tech: ["React", "TypeScript", "Vite", "Vercel"],
+    implemented: [
+      "Marketing site and product framing for certified document services",
+      "Quote and sign-in pathways into the ReOxy portal",
+      "Clear positioning for universities, embassies, notaries, and employers",
+      "Production deploy at reoxy.co.zw",
+    ],
+    learnt: [
+      "Trust-heavy services need restrained UI and precise copy",
+      "Document products sell verification and acceptance, not decoration",
+      "Shipping a live Zimbabwe-facing service under real institutional constraints",
+    ],
+    concepts: [
+      "Institutional trust design",
+      "Service + portal product split",
+      "Conversion for B2B document services",
+      "Verification-oriented UX",
+      "Production deployment",
     ],
   },
   {
@@ -119,37 +157,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: "ELTIAR WELLNESS",
-    category: "Events",
-    year: "2026",
-    status: "PROPOSAL",
-    image: "/projects/eltiar.jpg",
-    link: "https://eltiar.vercel.app/",
-    description:
-      "A polished website proposal for Eltiar Wellness, a holistic movement brand centered on Pilates, breathwork, sound baths, community, and embodied living. This concept was presented as a client proposal and was not used by the client.",
-    tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Lucide"],
-    implemented: [
-      "Full wellness brand proposal site (Pilates, breathwork, sound baths, community)",
-      "Section flow for offerings, atmosphere, and call-to-action",
-      "Soft motion and iconography suited to a holistic movement brand",
-      "Vercel-hosted proposal URL for client review",
-    ],
-    learnt: [
-      "How to pitch a complete visual + UX direction before a client commits",
-      "Matching motion and tone to wellness / embodied living brands",
-      "Accepting proposal outcomes — shipping a strong concept even when unused",
-      "Packaging a site so non-technical clients can evaluate it quickly",
-    ],
-    concepts: [
-      "Client proposal workflow",
-      "Brand moodboarding in code",
-      "Landing page narrative arcs",
-      "Icon systems (Lucide)",
-      "Soft-motion interaction design",
-      "Pitchable MVP sites",
-    ],
-  },
-  {
     title: "YOU & ME AFRICA",
     category: "Events",
     year: "2026",
@@ -181,197 +188,7 @@ export const PROJECTS: Project[] = [
       "Static site deployment",
     ],
   },
-  {
-    title: "YOU & ME GALLERY",
-    category: "Events",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/you-me-gallery.jpeg",
-    link: "https://gallery.youandmeafrica.com/",
-    description:
-      "A live event memory gallery at gallery.youandmeafrica.com for You & Me Africa gatherings. Guests browse a curated photo feed, upload memories, like approved shots, and interact through moderation tooling — with image delivery via a Railway API backed by Cloudflare R2.",
-    tech: ["React", "Vite", "Tailwind CSS", "Railway", "Cloudflare R2"],
-    implemented: [
-      "Guest photo feed with browse, like, and upload flows",
-      "Moderation path so only approved memories appear publicly",
-      "Railway-hosted API for gallery operations",
-      "Object storage via Cloudflare R2 for image delivery",
-      "Live gallery at gallery.youandmeafrica.com for event memories",
-    ],
-    learnt: [
-      "Full-stack photo apps: upload → store → moderate → serve",
-      "Separating API (Railway) from object storage (R2) for scalable media",
-      "Moderation as a product feature, not an afterthought",
-      "Designing a gallery UX that feels social without becoming a full social network",
-    ],
-    concepts: [
-      "Object storage (R2)",
-      "REST API backends",
-      "Content moderation workflows",
-      "Client–server media pipelines",
-      "Optimistic UI for likes / uploads",
-      "CDN-friendly asset delivery",
-    ],
-  },
-  {
-    title: "ACCOLINK",
-    category: "Platforms",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/accolink.jpeg",
-    link: "https://accolink.co.zw/",
-    description:
-      "A student accommodation platform for Zimbabwean universities. Accolink helps students discover verified housing, search by city or university, view trending spaces, book securely, and gives landlords a channel to list properties for reliable student tenants.",
-    tech: ["React", "Vite", "Tailwind CSS", "Supabase"],
-    implemented: [
-      "Student-facing discovery: search by city or university, trending spaces",
-      "Property listing surfaces for landlords",
-      "Supabase-backed data for listings and platform content",
-      "Verified housing positioning and booking-oriented flows",
-      "Production site at accolink.co.zw for Zimbabwean university students",
-    ],
-    learnt: [
-      "Two-sided marketplace thinking (students ↔ landlords)",
-      "Using Supabase as a backend for listings without building a custom API from scratch",
-      "Search and filter UX for location-heavy inventory",
-      "Localising a product for a specific education market (Zimbabwe universities)",
-    ],
-    concepts: [
-      "Two-sided platforms",
-      "BaaS with Supabase",
-      "Listing / inventory models",
-      "Search & filter UX",
-      "Trust & verification signals",
-      "Marketplace information architecture",
-    ],
-  },
-  {
-    title: "ZISAR ELECTIONS",
-    category: "Platforms",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/zisar.jpg",
-    link: "https://www.zisar-elections.ru/",
-    description:
-      "A secure election portal for ZISAR focused on fair and transparent voting. The platform presents election access, authentication-backed workflows, and a branded voting experience for managing participation with clarity and trust.",
-    tech: ["React", "Vite", "Supabase", "Framer Motion", "Lucide"],
-    implemented: [
-      "Auth-backed election access and participation workflows",
-      "Branded voting experience focused on clarity and trust",
-      "Supabase authentication and data layer for election sessions",
-      "UI states for pre-vote, active vote, and confirmation",
-      "Motion and icon cues that reinforce a formal electoral tone",
-    ],
-    learnt: [
-      "Security-sensitive UX: every screen must feel intentional and trustworthy",
-      "Auth flows as the product — not a bolt-on login screen",
-      "Applying cybersecurity coursework instincts to a real voting surface",
-      "Communicating fairness and transparency through layout and copy",
-    ],
-    concepts: [
-      "Authentication & session security",
-      "Access control",
-      "Election / ballot workflows",
-      "Trust-centred interface design",
-      "Supabase Auth",
-      "State machines for vote status",
-    ],
-  },
-  {
-    title: "LABVS",
-    category: "Platforms",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/labvs.png",
-    link: "https://labvs.app/signin",
-    repoUrl: "https://github.com/blessed-263/water-app-desktop",
-    description:
-      "LABVS is a desktop water-lab application used every day by Lalapanzi Beverages (Shindi Still Purified Water) for laboratory workflows — authentication, sample/test handling, and quality operations that support their Midlands purified-water production. Live at labvs.app; source at github.com/blessed-263/water-app-desktop.",
-    tech: ["React", "Vite", "Desktop", "Auth"],
-    implemented: [
-      "Authenticated sign-in flow for lab staff at labvs.app/signin",
-      "Desktop water-lab application (water-app-desktop) for daily laboratory use",
-      "Sample and test-oriented workflows for purified-water quality operations",
-      "Production deployment supporting Lalapanzi Beverages’ Water Analysis Lab",
-      "Operational tooling aligned with Shindi Still Purified Water — Safe. Pure. Odorless.",
-    ],
-    learnt: [
-      "Building software that real lab teams depend on every working day",
-      "Designing auth and desktop flows for non-developer operators (chemists, microbiologists)",
-      "Shipping client production software for a beverage / water-quality business",
-      "Keeping a desktop product and web sign-in surface in sync for reliable access",
-    ],
-    concepts: [
-      "Laboratory information workflows",
-      "Desktop application delivery",
-      "Authentication & session access",
-      "Sample / test data handling",
-      "Client production software",
-      "Quality-control operations",
-      "Domain-driven lab UI",
-    ],
-  },
-  {
-    title: "AMPEX CHECK-IN",
-    category: "Mobile",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/ampex-check-in.png",
-    link: "https://github.com/blessed-263/ampex-check-in/tree/main/mobile",
-    repoUrl: "https://github.com/blessed-263/ampex-check-in",
-    description:
-      "Expo React Native check-in app for AmpEx events — mobile staff tooling to admit guests, validate tickets, and run door operations alongside the AmpEx ticketing platform.",
-    tech: ["Expo", "React Native", "TypeScript", "AmpEx"],
-    implemented: [
-      "Expo mobile app under ampex-check-in/mobile for on-site event check-in",
-      "Staff-facing flows to validate tickets and admit guests at the door",
-      "Integration with the AmpEx event / ticketing ecosystem",
-      "Cross-platform React Native delivery via Expo for iOS and Android targets",
-    ],
-    learnt: [
-      "Event ops need a different UX than the public storefront — speed and clarity at the door",
-      "Building mobile tooling that sits beside a web ticketing product",
-      "Expo workflow for shipping React Native without a heavy native toolchain up front",
-    ],
-    concepts: [
-      "Event check-in workflows",
-      "Mobile staff tooling",
-      "Ticket validation",
-      "Expo / React Native apps",
-      "Cross-platform mobile delivery",
-      "Product companion apps",
-    ],
-  },
-  {
-    title: "JOBSCAPE",
-    category: "Mobile",
-    year: "2026",
-    status: "LIVE",
-    image: "/projects/jobscape.png",
-    link: "https://github.com/blessed-263/Jobscape",
-    description:
-      "Expo React Native job-seeking mobile app — browsing and applying to opportunities with a mobile-first experience built on the Expo toolchain.",
-    tech: ["Expo", "React Native", "TypeScript"],
-    implemented: [
-      "Expo-based React Native application for job discovery and applications",
-      "Mobile-first screens for browsing opportunities and candidate actions",
-      "Shared TypeScript / React patterns adapted from web work into native navigation",
-      "GitHub repo (private) documenting the Jobscape mobile codebase",
-    ],
-    learnt: [
-      "Translating product flows into thumb-friendly mobile navigation",
-      "Expo conventions for screens, navigation, and app config",
-      "Keeping a job marketplace UX simple enough for mobile sessions",
-    ],
-    concepts: [
-      "Job marketplace UX",
-      "Expo app structure",
-      "React Native navigation",
-      "Mobile-first information architecture",
-      "Cross-platform TypeScript apps",
-    ],
-  },
 ];
 
 /** Filter tabs — fixed order, fewer broad groups */
-export const PROJECT_CATEGORIES = ["Events", "Platforms", "Business", "Mobile", "Concept"] as const;
+export const PROJECT_CATEGORIES = ["Nonprofit", "Events", "Business"] as const;

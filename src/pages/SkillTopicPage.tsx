@@ -176,18 +176,18 @@ export default function SkillTopicPage() {
   const [overviewOpen, setOverviewOpen] = useState(true);
 
   if (!topic) {
-    return <Navigate to="/#skills" replace />;
+    return <Navigate to="/about" replace />;
   }
 
   return (
-    <div className="min-h-screen bg-[#e5e5e5] p-2 md:p-4 lg:p-6">
-      <div className="relative w-full bg-[var(--color-bg)] rounded-[1rem] md:rounded-[2rem] overflow-hidden bg-noise shadow-2xl border border-white/50 max-w-[720px] mx-auto">
+    <div className="min-h-screen bg-[var(--color-bg)]">
+      <div className="relative w-full bg-[var(--color-bg)] max-w-[720px] mx-auto">
         <div className="px-6 md:px-10 py-10 md:py-12">
           <Link
-            to="/#skills"
+            to="/about"
             className="inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors mb-12"
           >
-            <ArrowLeft size={14} aria-hidden /> Expertise
+            <ArrowLeft size={14} aria-hidden /> About
           </Link>
 
           <header className="mb-10 flex items-start gap-5 md:gap-6">
