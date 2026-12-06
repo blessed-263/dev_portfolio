@@ -15,6 +15,8 @@ export type Project = {
   learnt: string[];
   /** Core CS / product / engineering concepts */
   concepts: string[];
+  /** Omit from public listings until ready */
+  hidden?: boolean;
 };
 
 export function formatProjectStatus(status: Project["status"]): string {
@@ -36,7 +38,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => getProjectSlug(project) === slug);
 }
 
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     title: "LASA",
     category: "Nonprofit",
@@ -131,6 +133,7 @@ export const PROJECTS: Project[] = [
     category: "Business",
     year: "2026",
     status: "IN_PROGRESS",
+    hidden: true,
     image: "/projects/reoxy-shop.webp",
     link: "https://shop.reoxy.co.zw/",
     description:
@@ -219,6 +222,9 @@ export const PROJECTS: Project[] = [
     ],
   },
 ];
+
+/** Public listings — hidden entries stay in ALL_PROJECTS until ready to show */
+export const PROJECTS: Project[] = ALL_PROJECTS.filter((project) => !project.hidden);
 
 /** Filter tabs — fixed order, fewer broad groups */
 export const PROJECT_CATEGORIES = ["Nonprofit", "Events", "Business"] as const;
