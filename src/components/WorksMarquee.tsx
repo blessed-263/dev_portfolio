@@ -10,7 +10,7 @@ type WorksMarqueeProps = {
 const ease = [0.22, 1, 0.36, 1] as const;
 /** Auto-scroll speed in px/sec — kept moderate; drag covers faster browsing */
 const AUTO_SPEED = 42;
-const DRAG_CLICK_THRESHOLD = 6;
+const DRAG_CLICK_THRESHOLD = 8;
 
 function statusLabel(status: Project["status"]): string {
   if (status === "PROPOSAL") return "Proposal";
@@ -32,10 +32,11 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
   const offsetRef = useRef(0);
   const dragRef = useRef({
     active: false,
+    dragging: false,
     pointerId: -1,
     startX: 0,
     startOffset: 0,
-    moved: false,
+    suppressClick: false,
   });
   const reducedMotionRef = useRef(false);
 
@@ -83,16 +84,15 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0) return;
-    const target = event.currentTarget;
-    target.setPointerCapture(event.pointerId);
+    // Don't capture or disable links yet — wait until the pointer actually moves
     dragRef.current = {
       active: true,
+      dragging: false,
       pointerId: event.pointerId,
       startX: event.clientX,
       startOffset: offsetRef.current,
-      moved: false,
+      suppressClick: false,
     };
-    target.classList.add("is-dragging");
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -100,9 +100,17 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
     if (!drag.active || drag.pointerId !== event.pointerId) return;
 
     const dx = event.clientX - drag.startX;
-    if (Math.abs(dx) > DRAG_CLICK_THRESHOLD) drag.moved = true;
-    offsetRef.current = drag.startOffset + dx;
 
+    if (!drag.dragging && Math.abs(dx) > DRAG_CLICK_THRESHOLD) {
+      drag.dragging = true;
+      drag.suppressClick = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.classList.add("is-dragging");
+    }
+
+    if (!drag.dragging) return;
+
+    offsetRef.current = drag.startOffset + dx;
     const track = trackRef.current;
     if (track) {
       track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
@@ -113,20 +121,25 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
     const drag = dragRef.current;
     if (!drag.active || drag.pointerId !== event.pointerId) return;
 
+    const wasDragging = drag.dragging;
     drag.active = false;
+    drag.dragging = false;
     event.currentTarget.classList.remove("is-dragging");
-    try {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    } catch {
-      /* already released */
+
+    if (wasDragging) {
+      try {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      } catch {
+        /* already released */
+      }
     }
   };
 
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-    if (dragRef.current.moved) {
+    if (dragRef.current.suppressClick) {
       event.preventDefault();
       event.stopPropagation();
-      dragRef.current.moved = false;
+      dragRef.current.suppressClick = false;
     }
   };
 
