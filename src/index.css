@@ -99,26 +99,10 @@ html.lenis body {
   border: 0;
 }
 
-.works-marquee-track {
-  animation: works-marquee 55s linear infinite;
-  animation-delay: 0.9s;
+.works-marquee.is-dragging {
+  cursor: grabbing;
 }
 
-.works-marquee:hover .works-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes works-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-33.333%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .works-marquee-track {
-    animation: none;
-  }
+.works-marquee.is-dragging a {
+  pointer-events: none;
 }

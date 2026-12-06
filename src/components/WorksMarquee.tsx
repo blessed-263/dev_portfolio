@@ -1,24 +1,147 @@
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { getProjectSlug, type Project } from "../data/projects";
+import { formatProjectStatus, getProjectSlug, type Project } from "../data/projects";
 
 type WorksMarqueeProps = {
   projects: Project[];
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
+/** Auto-scroll speed in px/sec — kept moderate; drag covers faster browsing */
+const AUTO_SPEED = 42;
+const DRAG_CLICK_THRESHOLD = 6;
+
+function statusLabel(status: Project["status"]): string {
+  if (status === "PROPOSAL") return "Proposal";
+  if (status === "LIVE") return "Live";
+  if (status === "IN_PROGRESS") return "In Progress";
+  if (status === "CONCEPT") return "Concept";
+  return formatProjectStatus(status);
+}
 
 export function WorksMarquee({ projects }: WorksMarqueeProps) {
-  // Fatten the set when few projects, then triple for a -33.333% seamless loop
+  // Fatten the set when few projects, then triple for a seamless loop
   const base =
     projects.length >= 4
       ? projects
       : Array.from({ length: Math.max(4, 8 - projects.length) }, () => projects).flat();
   const loop = [...base, ...base, ...base];
 
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const dragRef = useRef({
+    active: false,
+    pointerId: -1,
+    startX: 0,
+    startOffset: 0,
+    moved: false,
+  });
+  const reducedMotionRef = useRef(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotionRef.current = media.matches;
+    const onChange = () => {
+      reducedMotionRef.current = media.matches;
+    };
+    media.addEventListener("change", onChange);
+
+    let raf = 0;
+    let last = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const track = trackRef.current;
+
+      if (track) {
+        const segment = track.scrollWidth / 3;
+
+        if (segment > 0) {
+          if (!dragRef.current.active && !reducedMotionRef.current) {
+            offsetRef.current -= AUTO_SPEED * dt;
+          }
+
+          // Keep offset inside one segment for a seamless loop
+          while (offsetRef.current <= -segment) offsetRef.current += segment;
+          while (offsetRef.current > 0) offsetRef.current -= segment;
+
+          track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+        }
+      }
+
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      media.removeEventListener("change", onChange);
+    };
+  }, []);
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    const target = event.currentTarget;
+    target.setPointerCapture(event.pointerId);
+    dragRef.current = {
+      active: true,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startOffset: offsetRef.current,
+      moved: false,
+    };
+    target.classList.add("is-dragging");
+  };
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.active || drag.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - drag.startX;
+    if (Math.abs(dx) > DRAG_CLICK_THRESHOLD) drag.moved = true;
+    offsetRef.current = drag.startOffset + dx;
+
+    const track = trackRef.current;
+    if (track) {
+      track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+    }
+  };
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.active || drag.pointerId !== event.pointerId) return;
+
+    drag.active = false;
+    event.currentTarget.classList.remove("is-dragging");
+    try {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {
+      /* already released */
+    }
+  };
+
+  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    if (dragRef.current.moved) {
+      event.preventDefault();
+      event.stopPropagation();
+      dragRef.current.moved = false;
+    }
+  };
+
   return (
-    <div className="works-marquee relative w-full overflow-hidden" aria-label="Selected works marquee">
+    <div
+      className="works-marquee relative w-full overflow-hidden touch-pan-y cursor-grab select-none"
+      aria-label="Selected works marquee — drag to browse"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onClickCapture={onClickCapture}
+    >
       <motion.div
+        ref={trackRef}
         className="works-marquee-track flex w-max items-center gap-4 md:gap-5 will-change-transform"
         initial={{ opacity: 0.35 }}
         animate={{ opacity: 1 }}
@@ -50,6 +173,7 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
                 style={{ width: "clamp(140px, 18vw, 200px)" }}
                 tabIndex={duplicate ? -1 : 0}
                 aria-hidden={duplicate}
+                draggable={false}
               >
                 <div className="aspect-[3/4] w-full">
                   <img
@@ -57,7 +181,7 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
                     alt={duplicate ? "" : project.title}
                     draggable={false}
                     loading={index < 6 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="pointer-events-none h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 p-2.5 md:p-3 bg-gradient-to-t from-black/60 to-transparent">
@@ -65,7 +189,7 @@ export function WorksMarquee({ projects }: WorksMarqueeProps) {
                     {project.title}
                   </p>
                   <p className="mt-0.5 font-sans text-[8px] md:text-[9px] uppercase tracking-[0.16em] text-white/65">
-                    {project.status === "PROPOSAL" ? "Proposal" : project.status === "LIVE" ? "Live" : "Concept"}
+                    {statusLabel(project.status)}
                   </p>
                 </div>
               </Link>

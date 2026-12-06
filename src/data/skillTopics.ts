@@ -1,5 +1,5 @@
 import { PROFILE } from "./devResume";
-import { PROJECTS } from "./projects";
+import { formatProjectStatus, PROJECTS } from "./projects";
 
 export type TopicCaseStudy = {
   summary: string;
@@ -34,7 +34,7 @@ function fromProject(title: string, note?: string): TopicLink | undefined {
   return {
     name: project.title,
     url: project.link,
-    note: note ?? `${project.category} · ${project.status === "CONCEPT" ? "concept" : project.status}`,
+    note: note ?? `${project.category} · ${formatProjectStatus(project.status)}`,
     caseStudy: {
       summary: project.description,
       implemented: project.implemented,

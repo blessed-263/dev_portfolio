@@ -4,11 +4,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { PROJECTS, PROJECT_CATEGORIES, formatProjectStatus, type Project } from "../data/projects";
 import { CountUp } from "./CountUp";
 
-const STATUS_FILTERS = ["ALL", "LIVE", "CONCEPT", "PROPOSAL"] as const;
+const STATUS_FILTERS = ["ALL", "LIVE", "IN_PROGRESS", "CONCEPT", "PROPOSAL"] as const;
 
 function statusBadgeClass(status: Project["status"]) {
   if (status === "LIVE") {
     return "bg-[var(--color-text-primary)] text-[var(--color-bg)]";
+  }
+  if (status === "IN_PROGRESS") {
+    return "border border-[var(--color-text-primary)] text-[var(--color-text-primary)] bg-black/[0.04]";
   }
   if (status === "CONCEPT") {
     return "border border-dashed border-[var(--color-text-primary)] text-[var(--color-text-primary)] bg-black/[0.03]";
@@ -112,14 +115,14 @@ export function Projects() {
               type="button"
               onClick={() => setStatusFilter(status)}
               className={`font-sans text-[10px] tracking-[0.15em] px-4 py-2 border transition-colors ${
-                status === "CONCEPT" ? "normal-case" : "uppercase"
+                status === "CONCEPT" || status === "IN_PROGRESS" ? "normal-case" : "uppercase"
               } ${
                 statusFilter === status
                   ? "bg-[var(--color-text-primary)] text-[var(--color-bg)] border-[var(--color-text-primary)]"
                   : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)] hover:text-[var(--color-text-primary)]"
               }`}
             >
-              {status === "CONCEPT" ? "concept" : status}
+              {status === "ALL" ? "ALL" : formatProjectStatus(status)}
             </button>
           ))}
         </div>
@@ -172,7 +175,9 @@ export function Projects() {
                     </span>
                     <span
                       className={`font-sans text-[10px] tracking-[0.15em] px-2 py-1 ${statusBadgeClass(project.status)} ${
-                        project.status === "CONCEPT" ? "normal-case" : "uppercase"
+                        project.status === "CONCEPT" || project.status === "IN_PROGRESS"
+                          ? "normal-case"
+                          : "uppercase"
                       }`}
                     >
                       {formatProjectStatus(project.status)}
@@ -258,7 +263,10 @@ export function Projects() {
                   <div className="absolute bottom-0 left-0 right-0 p-6 lg:hidden text-white">
                     <p
                       className={`font-sans text-[10px] tracking-[0.2em] mb-2 ${
-                        selectedProject.status === "CONCEPT" ? "normal-case" : "uppercase"
+                        selectedProject.status === "CONCEPT" ||
+                        selectedProject.status === "IN_PROGRESS"
+                          ? "normal-case"
+                          : "uppercase"
                       }`}
                     >
                       {formatProjectStatus(selectedProject.status)} — {selectedProject.year}
@@ -271,7 +279,10 @@ export function Projects() {
                   <div className="mb-6 pr-10">
                     <div
                       className={`hidden lg:block font-sans text-[10px] tracking-[0.2em] text-[var(--color-text-secondary)] mb-3 ${
-                        selectedProject.status === "CONCEPT" ? "normal-case" : "uppercase"
+                        selectedProject.status === "CONCEPT" ||
+                        selectedProject.status === "IN_PROGRESS"
+                          ? "normal-case"
+                          : "uppercase"
                       }`}
                     >
                       {formatProjectStatus(selectedProject.status)} — {selectedProject.year} ·{" "}

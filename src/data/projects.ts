@@ -2,7 +2,7 @@ export type Project = {
   title: string;
   category: string;
   year: string;
-  status: "LIVE" | "PROPOSAL" | "CONCEPT";
+  status: "LIVE" | "PROPOSAL" | "CONCEPT" | "IN_PROGRESS";
   image: string;
   link: string;
   /** Optional source repo when `link` points at the live product */
@@ -18,7 +18,9 @@ export type Project = {
 };
 
 export function formatProjectStatus(status: Project["status"]): string {
-  return status === "CONCEPT" ? "concept" : status;
+  if (status === "CONCEPT") return "concept";
+  if (status === "IN_PROGRESS") return "In Progress";
+  return status;
 }
 
 export function getProjectSlug(project: Project | string): string {
@@ -122,6 +124,34 @@ export const PROJECTS: Project[] = [
       "Conversion for B2B document services",
       "Verification-oriented UX",
       "Production deployment",
+    ],
+  },
+  {
+    title: "REOXY SHOP",
+    category: "Business",
+    year: "2026",
+    status: "IN_PROGRESS",
+    image: "/projects/reoxy-shop.webp",
+    link: "https://shop.reoxy.co.zw/",
+    description:
+      "The commerce layer for ReOxy — an in-progress storefront at shop.reoxy.co.zw for ordering certified translation and document services online. Extends the live ReOxy brand into a purchasable product flow.",
+    tech: ["React", "TypeScript", "Vite", "Vercel"],
+    implemented: [
+      "Shop subdomain scaffold wired to the ReOxy service brand",
+      "Product framing for online ordering of certified document services",
+      "Ongoing storefront UX and checkout path under active development",
+    ],
+    learnt: [
+      "Splitting marketing site and shop commerce across related domains",
+      "Shipping iteratively on a live brand while the storefront is still in progress",
+      "Keeping institutional trust language when moving services into e-commerce",
+    ],
+    concepts: [
+      "Service commerce / storefront UX",
+      "Multi-domain product architecture",
+      "Iterative shipping under a live brand",
+      "Conversion for document services",
+      "Checkout and order flows",
     ],
   },
   {

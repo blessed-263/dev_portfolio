@@ -1,5 +1,5 @@
 import { ASP_NET_COURSE, DOMETRAIN_CSHARP_CERT, PROFILE } from "./devResume";
-import { PROJECTS } from "./projects";
+import { formatProjectStatus, PROJECTS } from "./projects";
 
 export type LanguageCaseStudy = {
   summary: string;
@@ -47,7 +47,7 @@ function projectToLiveLink(project: (typeof PROJECTS)[number]): LanguageLink {
   return {
     name: project.title,
     url: project.link,
-    note: `${project.category} · ${project.status === "CONCEPT" ? "concept" : project.status}`,
+    note: `${project.category} · ${formatProjectStatus(project.status)}`,
     caseStudy: {
       summary: project.description,
       implemented: project.implemented,
