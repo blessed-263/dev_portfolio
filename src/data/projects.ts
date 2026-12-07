@@ -133,21 +133,20 @@ const ALL_PROJECTS: Project[] = [
     category: "Business",
     year: "2026",
     status: "IN_PROGRESS",
-    hidden: true,
     image: "/projects/reoxy-shop.webp",
     link: "https://shop.reoxy.co.zw/",
     description:
-      "ReOxy merch — an in-progress storefront at shop.reoxy.co.zw for apparel and brand drops, led by Zimbabwe-forward pieces like the +263 jersey. Separate from the certified-docs product at reoxy.co.zw.",
+      "ReOxy merch — an in-progress storefront at shop.reoxy.co.zw for apparel and brand drops, with rotating country jersey wallpapers across the entry experience. Separate from the certified-docs product at reoxy.co.zw.",
     tech: ["React", "TypeScript", "Vite", "Vercel"],
     implemented: [
       "Merch shop entry experience on the shop.reoxy.co.zw subdomain",
-      "Product-led landing built around apparel photography and brand drops",
-      "Storefront and checkout path still under active development",
+      "Rotating jersey wallpaper landing (country drops) before enter-shop",
+      "Product-led storefront path still under active development",
     ],
     learnt: [
       "Splitting a service brand and a merch brand across related domains",
       "Shipping a commerce site iteratively while drops and inventory are still forming",
-      "Letting product photography carry the first impression for apparel",
+      "Letting product photography and wallpaper rotation carry the first impression for apparel",
     ],
     concepts: [
       "Merch / apparel e-commerce",
