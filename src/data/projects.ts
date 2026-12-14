@@ -194,16 +194,16 @@ const ALL_PROJECTS: Project[] = [
     year: "2026",
     status: "LIVE",
     image: "/projects/you-me-africa.webp",
-    link: "https://you-me-lake.vercel.app/",
+    link: "https://youandmeafrica.com/",
     description:
-      "A warm event landing page for a cultural gathering built around music, food, conversation, and community. The page presents The Harvest Table Experience, The After Lunch Gathering, event details for Rosebank, Johannesburg, and a countdown to doors opening.",
+      "A warm event landing page for a cultural gathering built around music, food, conversation, and community. The page presents The Harvest Table Experience, The After Lunch Gathering, event details at Kromdraai Impact Hub in Muldersdrift, and a countdown to doors opening.",
     tech: ["React", "Vite", "Tailwind CSS", "Vercel"],
     implemented: [
       "Single-page event landing for The Harvest Table and After Lunch Gathering",
-      "Event details block for Rosebank, Johannesburg (time, place, experience)",
+      "Event details block for Muldersdrift / Kromdraai Impact Hub (time, place, experience)",
       "Countdown to doors opening",
       "Warm photography-led layout with clear RSVP / attendance cues",
-      "Production deploy on Vercel for the live gathering",
+      "Production deploy at youandmeafrica.com",
     ],
     learnt: [
       "Event marketing pages: one job, one CTA, strong atmosphere",

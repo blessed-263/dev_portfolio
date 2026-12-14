@@ -652,7 +652,7 @@ export const CV_EXPERIENCE: CvExperience[] = [
     period: "2026",
     location: "Johannesburg, South Africa",
     type: "Client Work",
-    url: "https://you-me-lake.vercel.app/",
+    url: "https://youandmeafrica.com/",
     tech: ["React", "Vite", "Tailwind CSS", "Vercel"],
     bullets: [
       "Built event landing pages for cultural gatherings with countdown timers, venue details, and experience sections.",
