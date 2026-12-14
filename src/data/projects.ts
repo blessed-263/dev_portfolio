@@ -132,16 +132,16 @@ const ALL_PROJECTS: Project[] = [
     title: "REOXY SHOP",
     category: "Business",
     year: "2026",
-    status: "IN_PROGRESS",
+    status: "LIVE",
     image: "/projects/reoxy-shop.webp",
     link: "https://shop.reoxy.co.zw/",
     description:
-      "ReOxy merch — an in-progress storefront at shop.reoxy.co.zw for apparel and brand drops, with rotating country jersey wallpapers across the entry experience. Separate from the certified-docs product at reoxy.co.zw.",
+      "ReOxy merch — a live storefront at shop.reoxy.co.zw for apparel and brand drops, with country jersey heroes across the entry experience. Separate from the certified-docs product at reoxy.co.zw.",
     tech: ["React", "TypeScript", "Vite", "Vercel"],
     implemented: [
-      "Merch shop entry experience on the shop.reoxy.co.zw subdomain",
-      "Rotating jersey wallpaper landing (country drops) before enter-shop",
-      "Product-led storefront path still under active development",
+      "Live merch shop at shop.reoxy.co.zw",
+      "Country jersey hero entry (Zimbabwe and Kenya drops) before shop",
+      "Product-led storefront path for apparel and brand drops",
     ],
     learnt: [
       "Splitting a service brand and a merch brand across related domains",
@@ -186,6 +186,35 @@ const ALL_PROJECTS: Project[] = [
       "Geographic / corridor storytelling",
       "Client brand systems",
       "Responsive marketing layouts",
+    ],
+  },
+  {
+    title: "AMALGAMATE",
+    category: "Business",
+    year: "2026",
+    status: "LIVE",
+    image: "/projects/amalgamate.webp",
+    link: "https://site.amalgamate.co.za/",
+    description:
+      "Amalgamate — a web design and development studio site that takes brands from the first sketch to the live page. One team for sketch, design, build, and launch, with SEO baked into the structure so nothing gets lost between idea and site.",
+    tech: ["React", "Vite", "Tailwind CSS", "Vercel"],
+    implemented: [
+      "Studio marketing site at site.amalgamate.co.za with sketch-to-launch narrative",
+      "Services for website design, development, and SEO optimisation",
+      "Selected-work and ways-to-work sections for small businesses, brands, and corporates",
+      "Clear CTAs from brief through design agreement to go-live",
+    ],
+    learnt: [
+      "Agency sites sell process clarity as much as portfolio flash",
+      "Keeping design and development as one story builds trust before the brief",
+      "Minimal type and one strong object can carry a full hero",
+    ],
+    concepts: [
+      "Studio / agency marketing sites",
+      "Process storytelling (sketch → design → build → launch)",
+      "Service catalog IA",
+      "Conversion CTAs for client intake",
+      "Brand systems in code",
     ],
   },
   {
